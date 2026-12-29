@@ -36,7 +36,7 @@
 
 /* The lines of the sidebars are half a pixel wide, and one pixel on a screen that has no halves: a border does that, a box would be gone. */
 body {
-  --td-side-line: 0.5px solid color-mix(in srgb, var(--td-color-sidebar-text) 32%, transparent);
+  --td-side-line: 0.5px solid color-mix(in srgb, var(--td-color-sidebar-text) 16%, transparent);
 }
 
 /* A thin line between the parts of a sidebar that are below each other. */
@@ -298,7 +298,7 @@ body:not(.is-mobile) .sidebar-toggle-button {
   border-left-width: 0;
   border-radius: 0 var(--td-radius-pane) var(--td-radius-pane) 0;
   box-shadow: 0 0 0 var(--td-radius-pane) var(--td-stack-ground, var(--td-ground));
-  clip-path: inset(0 0 0 50%);
+  mask: linear-gradient(#000 0 0) right / 50% 100% no-repeat border-box no-clip;
   pointer-events: none;
 }
 
@@ -312,7 +312,7 @@ body:not(.is-mobile) .sidebar-toggle-button {
   border: var(--td-frame-line, 0 solid transparent);
   border-left-width: 0;
   border-radius: 0 var(--td-radius-pane) var(--td-radius-pane) 0;
-  clip-path: inset(0 0 0 50%);
+  mask: linear-gradient(#000 0 0) right / 50% 100% no-repeat border-box no-clip;
   pointer-events: none;
 }
 
@@ -409,7 +409,7 @@ body:not(.is-mobile) .sidebar-toggle-button {
 :is(.td-side-tabs-index, .td-side-tabs-index-square):not(.td-side-cards) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active:hover {
   background-color: transparent;
   box-shadow: inset 0 0 0 1px var(--td-color-border-strong);
-  clip-path: inset(0 0 1px);
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 1px) no-repeat;
 }
 
 :is(.td-side-tabs-index, .td-side-tabs-index-square):not(.td-side-cards) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container {
@@ -461,22 +461,22 @@ body:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-pr
   overflow: hidden;
   opacity: 0;
   background-color: var(--td-color-bg-app);
-}
 
-.td-side-cards:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container {
-  border-radius: var(--td-radius-pane) var(--td-radius-pane) 0 0;
-  background-color: var(--td-color-bg-pane);
-}
+  .td-side-cards & {
+    border-radius: var(--td-radius-pane) var(--td-radius-pane) 0 0;
+    background-color: var(--td-color-bg-pane);
+  }
 
-body:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container:hover,
-body.is-grabbing:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single, :has(.is-being-dragged)) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container {
-  height: var(--header-height);
-  opacity: 1;
-}
+  &:hover,
+  body.is-grabbing:not(:has(.is-being-dragged)) & {
+    height: var(--header-height);
+    opacity: 1;
+  }
 
-body:not(.is-grabbing, .is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container:hover {
-  transition: height 0s, opacity 120ms var(--td-ease);
-  transition-delay: 250ms !important;
+  /* The wait is there without motion too, so it is stronger than what turns motion off. */
+  body:not(.is-grabbing, #td) &:hover {
+    transition: height 0s 250ms, opacity 120ms var(--td-ease) 250ms;
+  }
 }
 
 /* The sidebar's tabs as a list with names. The empty row above it is for the buttons of the window. */
@@ -712,32 +712,38 @@ body:not(.is-grabbing, .is-mobile, .td-lone-tab, .tab-names-on, .tab-names-singl
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
   background-color: transparent;
   border-top: 0;
-  gap: 8px;
+  position: relative;
   padding: 8px 12px 12px;
 }
 
+/* Over the whole row, with the pill between its two buttons. */
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions {
-  display: contents;
+  position: absolute;
+  inset-inline: 12px;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
 body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon {
   flex: none;
-  order: 2;
   width: 32px;
   height: 32px;
   padding: 0;
   background-color: var(--td-tint);
   color: var(--td-color-sidebar-textStrong);
+  pointer-events: auto;
 }
 
+/* Alone it keeps its side as well. */
 body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:last-child {
-  order: 0;
+  margin-inline-end: auto;
 }
 
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
-  order: 1;
   height: 32px;
   justify-content: center;
+  margin-inline: 40px;
   gap: 4px;
   padding: 0 12px;
   border: 1.5px solid var(--td-color-border-subtle);
@@ -765,6 +771,14 @@ body.td-hide-vault:not(.is-mobile) .workspace-split.mod-primary-split .workspace
 body.hide-help:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:first-child,
 body.hide-settings:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:last-child {
   display: none;
+}
+
+body.hide-help:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  margin-inline-end: 0;
+}
+
+body.hide-settings:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  margin-inline-start: 0;
 }
 
 /* The same row above the files. */
@@ -902,25 +916,25 @@ body.td-frame-plain {
   opacity: 1;
 }
 
-/* Motion */
+/* Motion. No element has the name in ":not": it only makes these stronger than every rule that sets a time for one thing. */
 
-.td-motion-fast .workspace-split,
-.td-motion-fast .workspace-ribbon {
-  transition-duration: 70ms !important;
+.td-motion-fast:not(#td) .workspace-split,
+.td-motion-fast:not(#td) .workspace-ribbon {
+  transition-duration: 70ms;
 }
 
-.td-motion-fast *,
-.td-motion-fast *::before,
-.td-motion-fast *::after {
-  animation-duration: 80ms !important;
+.td-motion-fast:not(#td) *,
+.td-motion-fast:not(#td) *::before,
+.td-motion-fast:not(#td) *::after {
+  animation-duration: 80ms;
 }
 
-.td-motion-off *,
-.td-motion-off *::before,
-.td-motion-off *::after {
-  transition-duration: 0ms !important;
-  transition-delay: 0ms !important;
-  animation-duration: 1ms !important;
+.td-motion-off:not(#td) *,
+.td-motion-off:not(#td) *::before,
+.td-motion-off:not(#td) *::after {
+  transition-duration: 0ms;
+  transition-delay: 0ms;
+  animation-duration: 1ms;
 }
 
 /* Dropping a tab */

@@ -71,11 +71,6 @@
   color: var(--td-color-text-secondary);
 }
 
-.bases-view :is(.internal-link, .external-link) {
-  text-decoration-color: var(--td-link-line);
-  text-underline-offset: 3px;
-}
-
 /* Dataview */
 
 .table-view-table > thead > tr > th {

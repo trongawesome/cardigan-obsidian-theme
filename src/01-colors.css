@@ -18,8 +18,8 @@
   --td-color-focus-ring: var(--td-accent);
   --td-color-brand-fill: color-mix(in srgb, var(--td-accent) 20%, transparent);
   --td-color-brand-label: #f7f7ff;
-  /* Obsidian writes black here for a bright accent, but the fill has been made dark enough for a light label. */
-  --text-on-accent: var(--td-color-brand-label) !important;
+  /* Obsidian takes this one, which is black, for the text on a bright accent. The fill has been made dark enough for a light label. */
+  --text-on-accent-inverted: var(--td-color-brand-label);
 }
 
 .theme-light[style*="--accent-h"]:where(:not([class*="td-color-"]), .td-color-auto) {
@@ -153,7 +153,7 @@
 }
 
 :is(.theme-light.td-light-scheme-eink, .theme-dark.td-dark-scheme-eink) :is(mark, .cm-highlight) {
-  text-decoration: underline 2px;
+  border-bottom: 2px solid currentColor;
 }
 
 :is(.theme-light.td-light-scheme-eink, .theme-dark.td-dark-scheme-eink) :is(.is-active, .is-selected, .workspace-tab-header.is-active) {

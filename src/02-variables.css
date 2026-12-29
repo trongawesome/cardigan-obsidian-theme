@@ -108,7 +108,7 @@
   --chart-color-8: var(--color-pink);
 
   /* Fonts. What is set in Appearance comes first, as Obsidian has it. */
-  --td-font: "SF Pro Rounded", "Cardigan Rounded";
+  --td-font: system-ui;
   --font-interface-theme: var(--td-font);
   --font-text-theme: var(--td-font);
   --font-ui-smaller: 12px;
@@ -202,6 +202,7 @@
   --checkbox-marker-color: var(--td-color-checkbox-mark);
   --checklist-done-color: var(--td-color-text-done);
   --checklist-done-decoration: line-through 2px var(--td-color-brand-fill);
+  --td-cancelled-decoration: line-through 1px var(--td-color-text-secondary);
   --progress-complete: var(--td-color-control-on);
 
   /* The frame */
@@ -363,6 +364,8 @@
   --link-unresolved-decoration-color: var(--td-color-border-strong);
   --link-decoration-thickness: 1px;
   --td-link-line: var(--td-color-brand-line);
+  --link-decoration-thickness: 1px;
+  --link-unresolved-decoration-style: dashed;
   /* Not set, so that `row-hover` can tell whether a person has chosen a color. */
   --table-row-background-hover: initial;
   --bases-table-header-icon-display: none;
@@ -481,8 +484,8 @@
   --td-font: "Inter";
 }
 
-.td-font-system {
-  --td-font: system-ui;
+.td-font-rounded {
+  --td-font: "SF Pro Rounded", ui-rounded, "Cardigan Rounded";
 }
 
 .td-light-white {

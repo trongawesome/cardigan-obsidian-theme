@@ -1,6 +1,6 @@
 /*
 Cardigan @@version@@
-A calm, rounded theme for Obsidian, light and dark.
+A calm theme for Obsidian, light and dark.
 
 Made by scripts/build.ts from src/. Change those, not this file.
 
@@ -15,7 +15,7 @@ Changed: cut down to weights 400 to 700 and to Latin, Vietnamese and Cyrillic.
 
 /*! settings */
 
-/* For systems without a rounded font of their own. The numbers put its capitals where those of SF Rounded are. */
+/* For the choice "Rounded", on systems without such a font of their own. The numbers put its capitals where those of SF Rounded are. */
 @font-face {
   font-family: "Cardigan Rounded";
   src: url("data:font/woff2;base64,@@font@@") format("woff2");

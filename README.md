@@ -2,8 +2,8 @@
 
 # Cardigan
 
-A calm theme for [Obsidian](https://obsidian.md), light and dark: notes on rounded cards, a rounded font, clear
-checkboxes, and quiet menus and sidebars.
+A calm theme for [Obsidian](https://obsidian.md), light and dark: notes on rounded cards, clear checkboxes,
+and quiet menus and sidebars.
 
 ![Two notes side by side in light mode](screenshots/light.png)
 ![Two notes side by side in dark mode](screenshots/dark.png)
@@ -19,8 +19,8 @@ checkboxes, and quiet menus and sidebars.
 ![Many open notes as a row of cards](screenshots/many-cards.png)
 ![Six of the color schemes](screenshots/schemes.png)
 
-The pictures of my own notes show fonts I chose myself. Out of the box the theme uses SF Pro Rounded if it is installed, and
-otherwise Nunito, which is built in.
+The pictures of my own notes show fonts I chose myself. Out of the box the theme uses your system's font. A rounded one can be
+chosen in Style Settings: SF Pro Rounded where it is installed, and otherwise Nunito, which is built in.
 
 Free and open source. It works offline and loads nothing from the internet. Needs Obsidian 1.16 or later.
 

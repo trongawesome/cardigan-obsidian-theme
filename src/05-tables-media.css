@@ -46,39 +46,44 @@ body {
 .map-max { --td-map: var(--td-max); }
 .map-100 { --td-map: var(--td-edge-to-edge); }
 
-/* Wider than the text, on both sides alike. The first number is what the block wants, the second what the pane has. */
-.markdown-preview-sizer > :is(.el-table, div:has(table.dataview, .bases-view)),
-.cm-content > :is(.cm-table-widget, .cm-embed-block:has(table.dataview, .bases-view)) {
-  --td-block: var(--td-table, 0px);
+/*
+ * What stands between the paragraphs: a section in reading view, a block in the editor. It goes beyond the text on both sides
+ * alike, by half of what it wants to be wider, as far as the pane has room. Where nothing says what it wants, these do nothing.
+ */
+.markdown-preview-sizer > div,
+.cm-content > :is(.cm-embed-block, .cm-html-embed, .image-embed, .external-embed) {
+  --td-block: initial;
+  --td-out: max(0px, (min(var(--td-block), var(--td-edge-to-edge)) - 100%) / 2);
+  --td-out-end: var(--td-out);
+
+  &:is(.el-table, .cm-table-widget, :has(table.dataview, .bases-view)) { --td-block: var(--td-table, 0px); }
+  &:is(.image-embed, :has(> :is(p, div) > .image-embed, > p > img)) { --td-block: var(--td-img, 0px); }
+  &:is(.external-embed, :has(iframe)) { --td-block: var(--td-iframe, 0px); }
+  &:has(> .block-language-chart, > .block-language-dataviewjs canvas, > .mermaid, > .block-language-mermaid) { --td-block: var(--td-chart, 0px); }
+  &:has(.block-language-leaflet, .bases-view[data-view-type="map"]) { --td-block: var(--td-map, 0px); }
 }
 
-.markdown-preview-sizer > div:has(> :is(p, div) > .image-embed, > p > img),
+.markdown-preview-sizer > div {
+  margin-inline: calc(-1 * var(--td-out)) calc(-1 * var(--td-out-end));
+}
+
+/* The editor keeps every margin for itself, so here it is a width and a place. */
+.cm-content > :is(.cm-embed-block, .cm-html-embed, .external-embed) {
+  position: relative;
+  inset-inline-start: calc(var(--td-margin, 0px) - var(--td-out));
+  width: calc(100% + var(--td-out) + var(--td-out-end));
+}
+
+/* It has a margin from Obsidian, for the handles around it. */
+.cm-content > .cm-table-widget:not(.is-loading) {
+  --td-margin: var(--size-4-4);
+}
+
 .cm-content > .image-embed {
-  --td-block: var(--td-img, 0px);
-}
-
-.markdown-preview-sizer > div:has(iframe),
-.cm-content > :is(.cm-embed-block, .cm-html-embed):has(iframe),
-.cm-content > .external-embed {
-  --td-block: var(--td-iframe, 0px);
-}
-
-.markdown-preview-sizer > div:has(> .block-language-chart, > .block-language-dataviewjs canvas, > .mermaid, > .block-language-mermaid),
-.cm-content > .cm-embed-block:has(> .block-language-chart, > .block-language-dataviewjs canvas, > .mermaid, > .block-language-mermaid) {
-  --td-block: var(--td-chart, 0px);
-}
-
-.markdown-preview-sizer > div:has(.block-language-leaflet, .bases-view[data-view-type="map"]),
-.cm-content > .cm-embed-block:has(.block-language-leaflet, .bases-view[data-view-type="map"]) {
-  --td-block: var(--td-map, 0px);
-}
-
-:is(.markdown-preview-sizer > div, .cm-content > :is(.cm-table-widget, .cm-embed-block, .cm-html-embed, .image-embed, .external-embed)):is(:has(table, img, iframe, canvas, svg, .bases-view), .external-embed) {
-  margin-inline: calc((100% - max(100%, min(var(--td-block, 0px), var(--td-edge-to-edge)))) / 2) !important;
-}
-
-.cm-content > .image-embed {
-  max-width: none;
+  position: relative;
+  inset-inline-start: calc(-1 * var(--td-out));
+  width: max-content;
+  max-width: calc(100% + 2 * var(--td-out));
 }
 
 :is(.table-wide, .table-max, .table-100) :is(.el-table, .cm-table-widget, .block-language-dataview) table,
@@ -90,7 +95,7 @@ body {
   width: auto;
 }
 
-:is(.img-wide, .img-max, .img-100, .full-width-media) :is(p, div, .cm-content) > .image-embed:not(.image-embed ~ .image-embed, :has(~ .image-embed)) img:not([width], .emoji, .link-favicon),
+:is(.img-wide, .img-max, .img-100, .full-width-media) :is(:is(p, div) > .image-embed:only-of-type, .cm-content > .image-embed) img:not([width], .emoji, .link-favicon),
 :is(.img-wide, .img-max, .img-100, .full-width-media) .markdown-rendered p > img:not([width], .emoji, .link-favicon) {
   width: 100%;
 }
@@ -107,11 +112,11 @@ body {
 /* A table that does not fit: it scrolls in the width of the text, or takes the room beside it. */
 
 .maximize-tables-auto.maximize-tables-auto :is(.markdown-preview-sizer, .cm-content) > :is(.el-table, .cm-table-widget) {
-  margin-inline-end: calc((100% - max(100%, var(--td-edge-to-edge))) / 2) !important;
+  --td-out-end: max(0px, (var(--td-edge-to-edge) - 100%) / 2);
 }
 
 .maximize-tables.maximize-tables :is(.markdown-preview-sizer, .cm-content) > :is(.el-table, .cm-table-widget) {
-  margin-inline: calc((100% - max(100%, var(--td-edge-to-edge))) / 2) !important;
+  --td-out: max(0px, (var(--td-edge-to-edge) - 100%) / 2);
 }
 
 .maximize-tables :is(.el-table, .cm-table-widget) table {
@@ -305,7 +310,7 @@ table.dataview ul.dataview-ul {
   display: none;
 }
 
-.block-language-dataview:has(table.dataview) {
+.block-language-dataview {
   margin-block: 12px;
 }
 
@@ -388,7 +393,7 @@ body {
   .cards table.dataview > tbody > tr:hover,
   .list-cards.markdown-preview-view div > ul > li:hover {
     border-color: var(--td-color-border-strong);
-    background-color: var(--cards-background-hover, var(--cards-background, transparent)) !important;
+    background-color: var(--cards-background-hover, var(--cards-background, transparent));
   }
 }
 
@@ -409,13 +414,31 @@ body {
   white-space: normal;
 }
 
-/* The name: what comes first, or first after a cover. */
-.cards table.dataview.dataview > tbody > tr > td:first-child,
-.cards table.dataview.dataview > tbody > tr > td:first-child:has(img) + td {
-  --link-weight: 700;
-  color: var(--td-color-text-primary);
-  font-size: 1em;
-  font-weight: 700;
+/* The name: what comes first, or first after a cover. A cover goes to the edges of its card. */
+.cards table.dataview.dataview > tbody > tr > td {
+  &:first-child {
+    --link-weight: 700;
+    color: var(--td-color-text-primary);
+    font-size: 1em;
+    font-weight: 700;
+  }
+
+  &:has(> img, > :is(span, p) > img, > .image-embed, > :is(span, p) > .image-embed) {
+    margin-inline: calc(var(--cards-padding, 1.2em) / -1.2);
+    font-size: 1em;
+
+    &:first-child {
+      margin-top: calc(var(--cards-padding, 1.2em) / -1.6);
+      padding-block: 0 6px;
+
+      & + td {
+        --link-weight: 700;
+        color: var(--td-color-text-primary);
+        font-size: 1em;
+        font-weight: 700;
+      }
+    }
+  }
 }
 
 .cards table.dataview > tbody > tr > td a {
@@ -424,17 +447,6 @@ body {
 
 .cards table.dataview > tbody > tr > td:empty {
   display: none;
-}
-
-/* A picture goes to the edges of its card. */
-.cards table.dataview.dataview > tbody > tr > td:has(> img, > :is(span, p) > img, > .image-embed, > :is(span, p) > .image-embed) {
-  margin-inline: calc(var(--cards-padding, 1.2em) / -1.2);
-  font-size: 1em;
-}
-
-.cards table.dataview.dataview > tbody > tr > td:first-child:has(img) {
-  margin-top: calc(var(--cards-padding, 1.2em) / -1.6);
-  padding-block: 0 6px;
 }
 
 .cards table.dataview > tbody > tr > td img,
@@ -544,7 +556,7 @@ body {
   padding: 0;
   border: 0;
   border-radius: 0;
-  background-color: transparent !important;
+  background-color: transparent;
 }
 
 .list-cards.markdown-preview-view :is(.list-bullet, .list-collapse-indicator),
@@ -568,26 +580,27 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 8px;
-}
 
-.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) > br {
-  display: none;
-}
+  > br {
+    display: none;
+  }
 
-.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) > .image-embed {
-  display: grid;
-  line-height: 0;
-}
+  > .image-embed {
+    display: grid;
+    line-height: 0;
+  }
 
-.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) :is(.image-embed img, .image-embed .image-wrapper),
-.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) > img {
-  width: 100%;
-  height: 100%;
-}
+  .image-embed .image-wrapper,
+  .image-embed img,
+  > img {
+    width: 100%;
+    height: 100%;
+  }
 
-.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) img {
-  background-color: var(--image-grid-background, transparent);
-  object-fit: var(--image-grid-fit, cover);
+  img {
+    background-color: var(--image-grid-background, transparent);
+    object-fit: var(--image-grid-fit, cover);
+  }
 }
 
 /* One picture: what is said at the end of its link, as in ![[cat.png#circle]]. */

@@ -26,22 +26,19 @@ body:not(.show-inline-title) .markdown-source-view.mod-cm6:not(.show-inline-titl
 .markdown-rendered a:is(.internal-link, .external-link),
 .metadata-link-inner,
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline {
+.bases-view :is(.internal-link, .external-link) {
   text-decoration-color: var(--td-link-line);
-  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.markdown-rendered .internal-link.is-unresolved,
-.markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
-  text-decoration-color: var(--link-unresolved-decoration-color);
-  text-decoration-style: dashed;
+.is-unresolved {
+  --td-link-line: var(--link-unresolved-decoration-color);
 }
 
 @media (hover: hover) {
   .markdown-rendered a:is(.internal-link, .external-link):hover,
   .markdown-source-view.mod-cm6 .cm-underline:hover {
-    text-decoration-thickness: 2px;
+    --link-decoration-thickness: 2px;
   }
 }
 
@@ -69,7 +66,7 @@ body:not(.show-inline-title) .markdown-source-view.mod-cm6:not(.show-inline-titl
 
 .td-links-color :is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(.internal-link:not(.is-unresolved), .cm-hmd-internal-link .cm-underline),
 .td-out-color :is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(.external-link, .cm-link .cm-underline, .cm-url .cm-underline) {
-  text-decoration-color: currentColor;
+  --td-link-line: currentColor;
 }
 
 .td-links-plain .external-link {
@@ -179,37 +176,33 @@ input[type="radio"]:checked::after {
 }
 
 /* "1." with half an em after it, whatever the font: the space of a narrow one lets number and text touch. */
-@counter-style td-numbers {
-  system: extends decimal;
-  suffix: ".\2002";
-}
-
-.markdown-rendered {
-  --list-numbered-style: td-numbers;
+.markdown-rendered ol > li::marker {
+  content: counter(list-item, var(--list-numbered-style)) ".\2002";
 }
 
 /*
  * The editor has a space between marker and text, as wide as the font makes it. The gap is that space and 0.3em, for
  * dots as for boxes. The bit more is for the editor, which rounds down where it has the next lines of an item begin.
  */
-.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul:has(> .list-bullet) {
-  padding-inline: 0 0.305em;
-}
-
-.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul > .list-bullet {
-  width: var(--checkbox-size);
+/* The line begins further left, by as much as its marker is wide. The marker itself does not. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list {
   text-indent: 0;
 }
 
-/* The dash itself, while the cursor is there: where the dot was, and the text stays in its place. */
-.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul:not(:has(> .list-bullet)) {
+/* Room before the dash itself, which is there while the cursor is: it is where the dot was, and the text stays in its place. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul {
   padding-inline-start: calc(var(--td-list-middle) - 0.3em);
 }
 
-.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line) .cm-formatting-list-ul:not(:has(> .list-bullet)) {
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line) .cm-formatting-list-ul {
   display: inline-block;
-  min-width: var(--td-list-text);
-  text-indent: 0;
+  min-width: calc(var(--checkbox-size) + 0.5em);
+}
+
+/* A dot takes that room back. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul > .list-bullet {
+  width: var(--checkbox-size);
+  margin-inline: calc(0.3em - var(--td-list-middle)) 0.305em;
 }
 
 /*
@@ -233,12 +226,15 @@ input[type="radio"]:checked::after {
   inset-inline-end: 4px;
 }
 
-.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ol:has(> .list-number) {
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line) .cm-formatting-list-ol {
+  padding-inline-start: 0;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ol > .list-number {
   display: inline-block;
   min-width: var(--td-list-text);
   padding-inline: 0 0.15em;
   text-align: end;
-  text-indent: 0;
 }
 
 .markdown-source-view.mod-cm6 .task-list-label {
@@ -271,16 +267,12 @@ input[type="radio"]:checked::after {
 .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"],
 ul > li.task-list-item[data-task="-"] {
   color: var(--td-color-text-done);
-  text-decoration: line-through 1px var(--td-color-text-secondary);
+  text-decoration: var(--td-cancelled-decoration);
 }
 
 .td-no-strike {
   --checklist-done-decoration: none;
-}
-
-.td-no-strike .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"],
-.td-no-strike ul > li.task-list-item[data-task="-"] {
-  text-decoration: none;
+  --td-cancelled-decoration: none;
 }
 
 /* What is under a completed task is not completed with it. */
@@ -469,9 +461,8 @@ body:not(.td-callouts-color, .td-callouts-outline, .td-callouts-title) .callout 
 }
 
 .embed-underline .internal-embed:not(.pdf-embed, .bases-embed, .image-embed) {
-  text-decoration-line: underline;
-  text-decoration-style: var(--embed-decoration-style, solid);
-  text-decoration-color: var(--embed-decoration-color, var(--td-color-border-strong));
+  --td-embed-decoration: underline var(--embed-decoration-style, solid) var(--embed-decoration-color, var(--td-color-border-strong));
+  text-decoration: var(--td-embed-decoration);
   text-underline-offset: 3px;
 }
 
@@ -596,7 +587,6 @@ a.tag {
 .active-line-on .workspace-leaf-content[data-type="markdown"] .cm-line.cm-active {
   background-color: var(--active-line-bg, var(--td-color-bg-hover));
   box-shadow: -100vw 0 var(--active-line-bg, var(--td-color-bg-hover)), 100vw 0 var(--active-line-bg, var(--td-color-bg-hover));
-  clip-path: inset(0 -100vw);
 }
 
 .markdown-source-view.mod-cm6 .cm-gutters {
