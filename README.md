@@ -1,3 +1,5 @@
+![Cardigan on a laptop: a row of notes as dark cards](screenshots/hero.png)
+
 # Cardigan
 
 A calm theme for [Obsidian](https://obsidian.md), light and dark: notes on rounded cards, a rounded font, clear
@@ -19,7 +21,7 @@ checkboxes, and quiet menus and sidebars.
 
 <img src="screenshots/phone-light.png" width="280" alt="A note on a phone in light mode"> <img src="screenshots/phone-dark.png" width="280" alt="The same note on a phone in dark mode">
 
-The first four pictures show my own choice of fonts. Out of the box the theme uses SF Pro Rounded if it is installed, and
+The pictures of my own notes show fonts I chose myself. Out of the box the theme uses SF Pro Rounded if it is installed, and
 otherwise Nunito, which is built in.
 
 Free and open source. It works offline and loads nothing from the internet. Needs Obsidian 1.16 or later.
