@@ -19,8 +19,6 @@ checkboxes, and quiet menus and sidebars.
 ![Many open notes as a row of cards](screenshots/many-cards.png)
 ![Six of the color schemes](screenshots/schemes.png)
 
-<img src="screenshots/phone-light.png" width="280" alt="A note on a phone in light mode"> <img src="screenshots/phone-dark.png" width="280" alt="The same note on a phone in dark mode">
-
 The pictures of my own notes show fonts I chose myself. Out of the box the theme uses SF Pro Rounded if it is installed, and
 otherwise Nunito, which is built in.
 
