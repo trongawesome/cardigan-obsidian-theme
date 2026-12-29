@@ -1,0 +1,528 @@
+/*
+ * Obsidian's own variables, from the app's colors and sizes. On the classes of the two themes, and not on the body alone:
+ * Obsidian sets some of them for macOS by a class, and that would win.
+ */
+
+.theme-light,
+.theme-dark {
+  /* Measures of the theme, which the options change. */
+  --td-gutter: 5px;
+  --td-radius-pane: 12px;
+  --td-nav-row: 26px;
+  /* An icon that is on: brighter than the others, and not in the accent color. */
+  --td-icon-on: var(--td-color-text-primary);
+  --td-gap: var(--td-gutter);
+  --td-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --td-tint: var(--td-color-bg-selected);
+  --td-tint-hover: color-mix(in srgb, var(--td-color-text-secondary) 20%, transparent);
+  --td-active: var(--td-color-bg-selected);
+  --td-active-text: var(--text-normal);
+  --td-wide: 1100px;
+  --td-max: 88cqw;
+  --td-properties-name: 9em;
+  --td-hairline: 1px solid var(--td-color-border-subtle);
+  --td-outline: 1px solid var(--td-color-border-popover);
+
+  /* Icons */
+  --td-icon-file: icon(linear/document-text);
+  --td-icon-folder: icon(linear/folder);
+  --td-icon-folder-open: icon(linear/folder-open);
+  --td-icon-image: icon(linear/gallery);
+  --td-icon-canvas: icon(linear/widget);
+  --td-icon-base: icon(linear/table);
+  --td-icon-pdf: icon(linear/book);
+  --td-icon-audio: icon(linear/music-note);
+  --td-icon-video: icon(linear/videocamera);
+  --td-icon-other: icon(linear/paperclip);
+  --td-icon-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.75 10.75 L8.75 13.75 L14.25 6.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --td-icon-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10 H14' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  /* Backgrounds */
+  --background-primary: var(--td-color-bg-pane);
+  --background-primary-alt: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 7%);
+  --background-secondary: var(--td-color-bg-app);
+  --background-secondary-alt: var(--td-color-bg-footer);
+  --background-modifier-hover: var(--td-color-bg-hover);
+  --background-modifier-active-hover: var(--td-color-bg-selected);
+  --background-modifier-border: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 15%);
+  --background-modifier-border-hover: var(--td-color-border-strong);
+  --background-modifier-border-focus: var(--td-color-focus-ring);
+  --background-modifier-form-field: var(--td-color-bg-hover);
+  --background-modifier-form-field-hover: var(--td-color-bg-selected);
+  --background-modifier-cover: var(--td-color-bg-scrim);
+  --background-modifier-message: var(--td-color-bg-popover);
+  --background-modifier-error: var(--td-color-accent-redStrong);
+  --background-modifier-error-hover: color-mix(in srgb, var(--td-color-accent-redStrong), var(--td-color-text-primary) 20%);
+  --workspace-background-translucent: color-mix(in srgb, var(--td-color-bg-app) 75%, transparent);
+
+  /* The gray scale, for plugins that take from it. */
+  --color-base-00: var(--td-color-bg-pane);
+  --color-base-05: var(--td-color-bg-footer);
+  --color-base-10: var(--background-primary-alt);
+  --color-base-20: var(--td-color-bg-app);
+  --color-base-25: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 12%);
+  --color-base-30: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 18%);
+  --color-base-35: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 28%);
+  --color-base-40: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 40%);
+  --color-base-50: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 65%);
+  --color-base-60: color-mix(in srgb, var(--td-color-bg-pane), var(--td-color-text-secondary) 85%);
+  --color-base-70: var(--td-color-text-secondary);
+  --color-base-100: var(--td-color-text-primary);
+
+  /* Text */
+  --text-normal: var(--td-color-text-primary);
+  --text-muted: var(--td-color-text-muted);
+  --text-faint: var(--td-color-text-secondary);
+  --text-accent: var(--td-color-accent-text);
+  --text-accent-hover: color-mix(in srgb, var(--td-color-accent-text), var(--td-color-text-primary) 25%);
+  --text-on-accent: var(--td-color-brand-label);
+  --text-error: var(--td-color-text-alert);
+  --text-selection: color-mix(in srgb, var(--td-color-bg-textSelection) 75%, transparent);
+  --text-highlight-bg: var(--td-color-bg-highlight);
+  --highlight-mix-blend-mode: normal;
+  --caret-color: var(--td-color-brand-icon);
+
+  /* The color of the brand */
+  --color-accent: var(--td-color-brand-icon);
+  --color-accent-1: var(--td-color-brand-icon);
+  --color-accent-2: color-mix(in srgb, var(--td-color-brand-icon), var(--td-color-text-primary) 15%);
+  --interactive-accent: var(--td-color-brand-solid);
+  --interactive-accent-hover: color-mix(in srgb, var(--td-color-brand-solid), var(--td-color-brand-state) 20%);
+  --interactive-normal: var(--td-tint);
+  --interactive-hover: var(--td-tint-hover);
+
+  /* Colors with a name */
+  --color-red: var(--td-color-accent-red);
+  --color-orange: var(--td-color-priority-medium);
+  --color-green: var(--td-color-accent-green);
+  --color-blue: var(--td-color-accent-blue);
+  --color-purple: var(--td-color-accent-purple);
+  --color-cyan: var(--td-color-divider-4);
+  --chart-color-1: var(--color-blue);
+  --chart-color-2: var(--color-red);
+  --chart-color-3: var(--color-yellow);
+  --chart-color-4: var(--color-green);
+  --chart-color-5: var(--color-orange);
+  --chart-color-6: var(--color-purple);
+  --chart-color-7: var(--color-cyan);
+  --chart-color-8: var(--color-pink);
+
+  /* Fonts. What is set in Appearance comes first, as Obsidian has it. */
+  --td-font: "SF Pro Rounded", "Cardigan Rounded";
+  --font-interface-theme: var(--td-font);
+  --font-text-theme: var(--td-font);
+  --font-ui-smaller: 12px;
+  --font-ui-small: 14px;
+  --font-ui-medium: 15px;
+  --font-ui-large: 20px;
+  --line-height-normal: 1.6;
+  --bold-weight: 700;
+  --bold-modifier: 200;
+
+  /* Corners: a plain arc, as in the app. */
+  --corner-shape: round;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 16px;
+
+  /* Nothing floats on a shadow, except what comes and goes by itself. */
+  --td-shadow: 0 12px 24px 0 #2322331e;
+  --shadow-xs: none;
+  --shadow-s: none;
+  --shadow-l: none;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+  --modal-shadow: none;
+
+  /* Icons */
+  --icon-s: 18px;
+  --icon-m: 18px;
+  --icon-l: 20px;
+  --icon-xs-stroke-width: 2px;
+  --icon-s-stroke-width: 2px;
+  --icon-m-stroke-width: 2px;
+  --icon-l-stroke-width: 2px;
+  --icon-opacity: 1;
+  --icon-color: var(--td-color-text-secondary);
+  --icon-color-hover: var(--td-color-text-primary);
+  --icon-color-active: var(--td-icon-on);
+  --icon-color-focused: var(--td-color-text-primary);
+  --clickable-icon-radius: 999px;
+
+  /* Buttons, fields, switches */
+  --input-height: 32px;
+  --input-radius: 16px;
+  --input-padding: 4px 14px;
+  --input-border-width: 1.5px;
+  --input-font-weight: 500;
+  --input-placeholder-color: var(--td-color-text-placeholder);
+  --button-radius: 999px;
+  --textarea-radius: 12px;
+  --textarea-padding: 10px 14px;
+  --search-input-radius: 999px;
+  --search-icon-size: 16px;
+  --dropdown-background: var(--td-tint);
+  --dropdown-background-hover: var(--td-tint-hover);
+  --dropdown-padding-start: 14px;
+  --dropdown-icon-inset: 0.8em;
+  --toggle-width: 32px;
+  --toggle-border-width: 2px;
+  --toggle-thumb-width: 14px;
+  --toggle-thumb-height: 14px;
+  --toggle-thumb-color: var(--td-color-control-knob);
+  --toggle-thumb-shadow: none;
+  --toggle-thumb-shadow-active: none;
+  --toggle-thumb-scale-active: 1;
+  --toggle-thumb-opacity-active: 1;
+  --toggle-background: var(--td-color-border-strong);
+  --toggle-background-enabled: var(--td-color-control-on);
+  --toggle-s-width: 28px;
+  --toggle-s-border-width: 2px;
+  --toggle-s-thumb-width: 12px;
+  --toggle-s-thumb-height: 12px;
+  --slider-track-height: 4px;
+  --slider-track-background: var(--td-color-border-strong);
+  --slider-fill-background: var(--td-color-control-on);
+  --slider-thumb-width: 16px;
+  --slider-thumb-height: 16px;
+  --slider-thumb-background: #ffffff;
+  --slider-thumb-shadow: 0 0 0 1.5px var(--td-color-control-on);
+  --slider-thumb-shadow-active: 0 0 0 1.5px var(--td-color-control-on);
+  --slider-thumb-opacity-active: 1;
+  --slider-thumb-scale-active: 1.1;
+
+  /* Checkboxes. Their size goes with the text beside them. */
+  --checkbox-size: calc(var(--font-text-size) * 1.25);
+  --checkbox-radius: calc(var(--checkbox-size) * 0.4);
+  --checkbox-border-color: var(--td-color-checkbox-border);
+  --checkbox-border-color-hover: var(--td-color-brand-icon);
+  --checkbox-color: var(--td-color-checkbox-fillDone);
+  --checkbox-color-hover: var(--td-color-checkbox-fillDone);
+  --checkbox-marker-color: var(--td-color-checkbox-mark);
+  --checklist-done-color: var(--td-color-text-done);
+  --checklist-done-decoration: line-through 2px var(--td-color-brand-fill);
+  --progress-complete: var(--td-color-control-on);
+
+  /* The frame */
+  --divider-color: transparent;
+  --divider-color-hover: var(--td-color-brand-line);
+  --divider-width: 0px;
+  --divider-width-hover: 4px;
+  --divider-vertical-height: 100%;
+  --titlebar-background: var(--td-frame-ground, var(--td-ground));
+  --titlebar-background-focused: var(--td-frame-ground, var(--td-ground));
+  --ribbon-background: var(--td-ground);
+  --ribbon-background-collapsed: var(--td-ground);
+
+  /* Tabs */
+  --tab-container-background: var(--td-frame-ground, var(--td-ground));
+  --sidebar-tab-container-background: var(--td-ground);
+  --tab-background-active: transparent;
+  --tab-inner-background-active: var(--td-active);
+  --tab-inner-background-hover: var(--td-color-bg-hover);
+  --tab-divider-color: transparent;
+  --tab-outline-width: 0px;
+  --tab-outline-color: transparent;
+  --tab-curve: 0px;
+  --tab-radius: 12px;
+  --tab-radius-active: 12px;
+  --tab-text-color: var(--td-tab-text, var(--td-color-sidebar-text));
+  --tab-text-color-active: var(--td-tab-text-active, var(--td-tab-on, var(--td-color-sidebar-text)));
+  --tab-text-color-focused: var(--td-tab-text, var(--td-color-sidebar-text));
+  --tab-text-color-focused-active: var(--td-tab-text-active, var(--td-tab-on, var(--td-color-sidebar-text)));
+  --tab-text-color-focused-active-current: var(--td-tab-text-active, var(--td-active-text));
+  --tab-stacked-shadow: none;
+  --tab-switcher-background: var(--td-color-bg-app);
+
+  /* The list of files, and every other tree */
+  --nav-item-size: calc(var(--font-ui-small) - 1px);
+  --nav-item-radius: 8px;
+  --nav-item-color: var(--td-color-sidebar-textStrong);
+  --nav-item-color-active: var(--td-active-text);
+  --nav-item-background-hover: var(--td-color-bg-hover);
+  --nav-item-background-active: var(--td-active);
+  --nav-item-background-selected: color-mix(in srgb, var(--td-color-brand-wash) 16%, transparent);
+  --nav-item-margin-bottom: 0px;
+  --nav-indentation-guide-color: transparent;
+  --nav-heading-color: var(--td-color-sidebar-text);
+  --nav-tag-color: var(--td-color-sidebar-text);
+  --nav-tag-weight: 500;
+  --collapse-icon-color: var(--td-color-text-secondary);
+  --collapse-icon-color-collapsed: var(--td-color-text-secondary);
+  --indentation-guide-color: var(--td-color-guide-line);
+  --indentation-guide-color-active: var(--td-color-text-secondary);
+  --vault-profile-color: var(--td-color-sidebar-textStrong);
+
+  /* As Obsidian has them. They are here for the parts of the frame that have colors of their own. */
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-selected: var(--text-normal);
+  --nav-item-color-highlighted: var(--text-accent);
+  --nav-collapse-icon-color: var(--collapse-icon-color);
+  --nav-collapse-icon-color-collapsed: var(--text-faint);
+  --nav-heading-color-hover: var(--text-normal);
+  --nav-heading-color-collapsed: var(--text-faint);
+  --nav-heading-color-collapsed-hover: var(--text-muted);
+  --nav-tag-color-hover: var(--text-muted);
+  --nav-tag-color-active: var(--text-muted);
+  --vault-profile-color-hover: var(--td-color-text-primary);
+  --search-clear-button-color: var(--text-muted);
+  --search-icon-color: var(--text-muted);
+  --titlebar-border-color: var(--background-modifier-border);
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
+  --tab-text-color-focused-highlighted: var(--text-accent);
+
+  /* What opens over the rest */
+  --menu-background: var(--td-color-bg-popover);
+  --menu-border-color: var(--td-color-border-popover);
+  --menu-radius: 16px;
+  --menu-padding: 6px 0;
+  --menu-shadow: none;
+  --suggestion-background: var(--td-color-bg-popover);
+  --prompt-background: var(--td-color-bg-popover);
+  --prompt-border-color: var(--td-color-border-popover);
+  --prompt-width: 560px;
+  --prompt-input-height: 52px;
+  --modal-background: var(--td-color-bg-pane);
+  --modal-sidebar-background: var(--td-color-bg-app);
+  --modal-border-color: var(--td-color-border-popover);
+  --modal-radius: 16px;
+  --popover-font-size: var(--font-text-size);
+  --tooltip-background: var(--td-color-bg-popover);
+  --tooltip-color: var(--td-color-text-primary);
+  --tooltip-font-size: 13px;
+  --tooltip-padding: 6px 12px;
+  --tooltip-shadow: var(--td-shadow);
+  --notice-background: var(--td-color-bg-popover);
+  --notice-color: var(--td-color-text-primary);
+  --notice-radius: 16px;
+  --notice-padding: 12px 16px;
+  --notice-border: var(--td-outline);
+  --hotkey-background: var(--td-tint);
+
+  /* Settings: rows on the pane, with a hairline between. */
+  --setting-items-background: transparent;
+  --setting-items-padding-x: 0px;
+  --setting-items-padding-y: 14px;
+  --setting-items-divider-color: var(--td-color-border-subtle);
+  --setting-items-radius: 0px;
+  --setting-group-heading-size: 16px;
+  --setting-group-heading-weight: 700;
+
+  /* Status bar */
+  --status-bar-background: var(--td-color-bg-popover);
+  --status-bar-border-width: 1px;
+  --status-bar-border-color: var(--td-color-border-popover);
+  --status-bar-radius: 999px;
+  --status-bar-text-color: var(--td-color-text-muted);
+
+  /* Notes */
+  --file-header-font-size: 13px;
+  --file-header-justify: center;
+  --inline-title-size: 2.625em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.1429;
+  --inline-title-margin-bottom: 0.4em;
+  --h1-size: 1.75em;
+  --h2-size: 1.375em;
+  --h3-size: 1.125em;
+  --h4-size: 1em;
+  --h5-size: 0.9375em;
+  --h6-size: 0.875em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+  --h1-line-height: 1.154;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.375;
+  --h5-color: var(--td-color-text-secondary);
+  --h6-color: var(--td-color-text-secondary);
+  --h1-letter-spacing: 0;
+  --h2-letter-spacing: 0;
+  --h3-letter-spacing: 0;
+  --h4-letter-spacing: 0;
+  --h5-letter-spacing: 0;
+  --heading-formatting: var(--text-faint);
+  --p-spacing: 0.75em;
+  --list-spacing: 0.15em;
+  --list-indent: 1.8em;
+  --list-marker-color: var(--td-color-text-secondary);
+  --list-marker-color-collapsed: var(--td-color-brand-icon);
+  --list-bullet-size: 0.36em;
+  --link-color: var(--td-color-text-primary);
+  --link-color-hover: var(--td-color-text-primary);
+  --link-external-color: var(--td-color-text-primary);
+  --link-external-color-hover: var(--td-color-text-primary);
+  --link-unresolved-color: var(--td-color-text-secondary);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--td-color-border-strong);
+  --link-decoration-thickness: 1px;
+  --td-link-line: var(--td-color-brand-line);
+  /* Not set, so that `row-hover` can tell whether a person has chosen a color. */
+  --table-row-background-hover: initial;
+  --bases-table-header-icon-display: none;
+  --pdf-shadow: none;
+  --blockquote-border-color: var(--td-color-text-secondary);
+  --blockquote-border-thickness: 2px;
+  --code-background: var(--td-color-bg-hover);
+  --code-inline-background: var(--td-tint);
+  --code-radius: 12px;
+  --code-inline-radius: 6px;
+  --code-inline-size: 0.875em;
+  --code-inline-padding-x: 0.35em;
+  --code-normal: var(--td-color-text-primary);
+  --code-comment: var(--td-color-text-secondary);
+  --code-punctuation: var(--td-color-text-muted);
+  --code-function: var(--td-color-accent-blue);
+  --code-important: var(--td-color-priority-medium);
+  --code-keyword: var(--td-color-accent-purple);
+  --code-operator: var(--td-color-text-muted);
+  --code-property: var(--td-color-divider-4);
+  --code-string: var(--td-color-accent-green);
+  --code-tag: var(--td-color-accent-red);
+  --code-value: var(--td-color-priority-medium);
+  --tag-color: var(--td-color-text-mutedStrong);
+  --tag-color-hover: var(--td-color-text-primary);
+  --tag-background: transparent;
+  --tag-background-hover: var(--td-color-bg-hover);
+  --tag-border-color: var(--td-color-border-strong);
+  --tag-border-color-hover: var(--td-color-text-secondary);
+  --tag-border-width: 1.5px;
+  --tag-padding-y: 0.1em;
+  --pill-color: var(--td-color-text-mutedStrong);
+  --pill-border-width: 1.5px;
+  --pill-border-color: var(--td-color-border-strong);
+  --pill-border-color-hover: var(--td-color-text-secondary);
+  --metadata-label-text-color: var(--td-color-text-muted);
+  --metadata-label-width: var(--td-properties-name);
+  --metadata-property-radius: 8px;
+  --metadata-property-radius-hover: 8px;
+  --metadata-property-radius-focus: 8px;
+  --metadata-property-box-shadow-hover: none;
+  --metadata-property-background-hover: var(--td-color-bg-hover);
+  --callout-border-width: 0px;
+  --callout-blend-mode: normal;
+  --callout-radius: 12px;
+  --callout-padding: 12px 16px;
+  --callout-title-weight: 700;
+  --callout-quote: var(--td-color-text-secondary);
+  --embed-border-start: none;
+  --embed-padding: 12px 16px;
+  --embed-background: var(--td-color-bg-hover);
+  --embed-actions-shadow: none;
+  --image-radius: 12px;
+  --table-border-color: var(--background-modifier-border);
+  --table-header-color: var(--td-color-text-muted);
+  --table-header-weight: 500;
+  --table-text-size: calc(var(--font-text-size) * 0.875);
+  --td-head-size: 0.93;
+  --table-header-size: calc(var(--table-text-size) * var(--td-head-size));
+  --table-line-height: var(--line-height-normal);
+  --table-selection: color-mix(in srgb, var(--td-color-brand-wash) 16%, transparent);
+  --table-selection-border-color: var(--td-color-brand-line);
+  --table-selection-border-radius: 6px;
+  --table-drag-handle-background-active: var(--td-color-brand-line);
+  --footnote-ref-background: var(--td-tint);
+  --hr-thickness: 1px;
+
+  /* Dates, boards, graphs, tables of notes */
+  --date-picker-day-selected-background: var(--td-color-brand-solid);
+  --canvas-background: var(--td-color-bg-pane);
+  --canvas-dot-pattern: var(--td-color-border-strong);
+  --canvas-card-label-color: var(--td-color-text-secondary);
+  --graph-line: var(--td-color-border-strong);
+  --graph-node: var(--td-color-text-secondary);
+  --graph-node-unresolved: var(--td-color-border-strong);
+  --graph-node-focused: var(--td-color-brand-icon);
+  --graph-node-tag: var(--td-color-accent-green);
+  --graph-node-attachment: var(--td-color-priority-medium);
+  --bases-table-container-border-width: 0px;
+  --bases-table-column-border-width: 0px;
+  --bases-table-container-border-radius: 0px;
+  --bases-table-row-height: 36px;
+  --bases-table-header-weight: 500;
+  --bases-table-cell-radius-active: 6px;
+  --bases-table-cell-radius-focus: 6px;
+  --bases-table-cell-shadow-focus: 0 0 0 2px var(--td-color-focus-ring);
+  --bases-embed-border-radius: 12px;
+  --bases-cards-radius: 12px;
+  --bases-cards-shadow: 0 0 0 1px var(--td-color-border-popover);
+  --bases-cards-shadow-hover: 0 0 0 1px var(--td-color-border-strong);
+  --bases-kanban-card-radius: 12px;
+  --bases-kanban-card-shadow: 0 0 0 1px var(--td-color-border-popover);
+  --bases-kanban-card-shadow-hover: 0 0 0 1px var(--td-color-border-strong);
+  --bases-kanban-column-background: var(--td-color-bg-hover);
+  --pdf-background: var(--td-color-bg-pane);
+  --pdf-sidebar-background: var(--td-color-bg-pane);
+
+  /* Scrollbars, where the system does not draw its own */
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--td-color-text-secondary) 30%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--td-color-text-secondary) 55%, transparent);
+}
+
+.theme-light {
+  --color-yellow: #c99a00;
+  --color-pink: #d53984;
+}
+
+.theme-dark {
+  --td-shadow: 0 12px 24px 0 #181824b3;
+  --color-yellow: #f0c23c;
+  --color-pink: #fa7fbb;
+  --blur-background: var(--td-color-bg-popover);
+}
+
+.td-font-inter {
+  --td-font: "Inter";
+}
+
+.td-font-system {
+  --td-font: system-ui;
+}
+
+.td-light-white {
+  --td-frame-line: 1px solid var(--td-color-border-popover);
+}
+
+.td-dark-black.theme-dark {
+  --td-frame-line: 1px solid var(--td-color-border-popover);
+}
+
+.td-colorful-active,
+.theme-light.td-light-contrast.td-colorful-active :is(.mod-primary-split, .workspace-ribbon.mod-primary, .workspace-drawer.mod-primary) {
+  --td-active: var(--td-color-brand-solid);
+  --td-active-text: var(--td-color-brand-label);
+  --td-tab-on: var(--td-active-text);
+}
+
+.theme-light.td-colorful-headings,
+.theme-dark.td-colorful-headings {
+  --h1-color: var(--td-color-accent-text);
+  --h2-color: var(--td-color-priority-medium);
+  --h3-color: var(--td-color-accent-green);
+  --h4-color: var(--td-color-accent-blue);
+  --h5-color: var(--td-color-accent-purple);
+  --h6-color: var(--td-color-text-secondary);
+  --inline-title-color: var(--td-color-text-primary);
+}
+
+/* On the full color the active item cannot have that color, so it is the other way round. */
+.td-colorful-active.td-colorful-frame.td-frame-solid :is(.mod-primary-split, .workspace-ribbon.mod-primary, .workspace-drawer.mod-primary, .titlebar, .workspace-tab-header-container) {
+  --td-active: var(--td-on-full);
+  --td-active-text: var(--td-full);
+  --td-tab-on: var(--td-full);
+}
+
+.theme-light { --td-callout-add: darken; }
+.theme-dark { --td-callout-add: lighten; }
+
+/* A part of the frame with colors of its own needs what depends on them once more. */
+.theme-light.td-light-contrast :is(.mod-primary-split, .workspace-ribbon.mod-primary, .workspace-drawer.mod-primary),
+.td-colorful-frame.td-frame-solid :is(.mod-primary-split, .workspace-ribbon.mod-primary, .workspace-drawer.mod-primary, .titlebar, .workspace-tab-header-container) {
+  /*! again */
+}

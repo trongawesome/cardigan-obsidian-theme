@@ -1,0 +1,28 @@
+/*
+Cardigan @@version@@
+A calm, rounded theme for Obsidian, light and dark.
+
+Made by scripts/build.ts from src/. Change those, not this file.
+
+MIT License, Copyright (c) 2026 trongawesome.
+Icons: Solar Icons by 480 Design, https://www.figma.com/community/file/1166831539721848736, CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/. Changed: only their outlines are used, some with another stroke width.
+Color schemes: values as in the Minimal theme, Copyright (c) 2020-2024 Steph Ango (@kepano), MIT License,
+https://github.com/kepano/obsidian-minimal, adjusted here for contrast. The schemes themselves belong to their makers.
+Font: Nunito, Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1.
+Changed: cut down to weights 400 to 700 and to Latin, Vietnamese and Cyrillic.
+*/
+
+/*! settings */
+
+/* For systems without a rounded font of their own. The numbers put its capitals where those of SF Rounded are. */
+@font-face {
+  font-family: "Cardigan Rounded";
+  src: url("data:font/woff2;base64,@@font@@") format("woff2");
+  font-weight: 400 700;
+  font-display: block;
+  size-adjust: 100.2%;
+  ascent-override: 96.5%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}

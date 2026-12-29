@@ -1,0 +1,279 @@
+/* What opens over the rest: menus, the palette, dialogs, settings, tips. */
+
+/* What floats lies on a darker ground than a note, so that its quiet text has to be stronger. */
+:is(.menu, .prompt, .suggestion-container, .tooltip, .notice, .status-bar, .hover-popover > .markdown-embed-title) {
+  --text-muted: var(--td-color-text-mutedStrong);
+  --text-faint: var(--td-color-text-mutedStrong);
+}
+
+
+/* Menus: rows from edge to edge. */
+
+.menu {
+  min-width: 180px;
+}
+
+.menu-item {
+  min-height: 28px;
+  padding: 3px 16px;
+  gap: 10px;
+  border-radius: 0;
+}
+
+.menu-item.is-label {
+  font-size: 13px;
+}
+
+.menu-item-icon {
+  color: var(--td-color-text-mutedStrong);
+}
+
+.menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap) {
+  background-color: var(--td-color-bg-selected);
+}
+
+.menu-item:not(.is-label, .is-disabled, .is-warning):is(.selected, .mobile-tap) .menu-item-icon:not(.mod-submenu) {
+  color: var(--td-icon-on);
+}
+
+.menu-separator {
+  margin: 6px 0;
+  border-bottom-color: var(--td-color-border-popover);
+}
+
+/* Lists that one picks from */
+
+.suggestion-container {
+  background-color: var(--td-color-bg-popover);
+  border: var(--td-outline);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.suggestion {
+  padding: 6px 0;
+}
+
+.suggestion-item {
+  padding: 6px 16px;
+  border-radius: 0;
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--td-color-bg-selected);
+}
+
+.suggestion-highlight {
+  color: inherit;
+  font-weight: 700;
+}
+
+.suggestion-hotkey,
+kbd {
+  background-color: var(--td-tint);
+  color: var(--td-color-text-mutedStrong);
+  border-radius: 999px;
+}
+
+.suggestion-flair,
+.suggestion-item .suggestion-icon {
+  color: var(--td-color-text-mutedStrong);
+}
+
+/* The palette */
+
+.modal-container.mod-dim .modal,
+.prompt {
+  box-shadow: none;
+}
+
+input.prompt-input,
+input.prompt-input:is(:hover, :focus, :focus-visible) {
+  padding: 0 48px 0 20px;
+  border-bottom: 1px solid var(--td-color-border-popover);
+  background-color: transparent;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.prompt-results {
+  padding: 6px 0;
+}
+
+.prompt-results .suggestion-item {
+  padding: 8px 20px;
+}
+
+.prompt-instructions {
+  border-top: 1px solid var(--td-color-border-popover);
+  padding: 10px;
+}
+
+/* Dialogs */
+
+.modal {
+  padding: 20px;
+}
+
+.modal.mod-sidebar-layout,
+.modal.mod-scrollable-content {
+  padding: 0;
+}
+
+.modal-title {
+  font-weight: 700;
+}
+
+.modal-close-button {
+  border-radius: 999px;
+}
+
+/* Settings: as the window is, a sidebar on the ground and a card. */
+
+.modal.mod-settings {
+  background-color: var(--td-color-bg-app);
+}
+
+.modal.mod-settings .vertical-tab-header {
+  border-inline-end: 0;
+}
+
+.modal.mod-settings .vertical-tab-content-container {
+  margin: var(--td-gap) var(--td-gap) var(--td-gap) 0;
+  border: var(--td-frame-line, 0 solid transparent);
+  border-radius: 12px;
+  background-color: var(--td-color-bg-pane);
+}
+
+body:not(.is-phone) .vertical-tab-nav-item {
+  min-height: 30px;
+  align-items: center;
+  border-radius: 12px;
+}
+
+.vertical-tab-nav-item-icon {
+  color: var(--td-color-text-secondary);
+}
+
+.vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  color: var(--td-icon-on);
+}
+
+body:not(.is-phone) .vertical-tab-nav-item.is-active {
+  background-color: var(--td-active);
+  color: var(--td-active-text);
+}
+
+.td-colorful-active .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  color: inherit;
+}
+
+.vertical-tab-header-group-title {
+  color: var(--td-color-sidebar-text);
+  font-weight: 400;
+}
+
+.setting-item-name {
+  font-weight: 500;
+}
+
+/* A heading begins where its rows begin. */
+body:not(.is-phone) .setting-group > .setting-item-heading {
+  padding-inline: 0;
+}
+
+.setting-item-description {
+  color: var(--td-color-text-mutedStrong);
+}
+
+/* Buttons */
+
+button:not(.clickable-icon) {
+  padding-inline: 14px;
+  transition: background-color 20ms var(--td-ease);
+}
+
+button.mod-warning {
+  --text-color: #ffffff;
+}
+
+button.mod-destructive:not(.mod-cta) {
+  background-color: var(--td-tint);
+}
+
+button:focus-visible,
+.clickable-icon:focus-visible,
+.checkbox-container:focus-visible,
+select:focus-visible,
+.dropdown:focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--td-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* On a Mac, the menus in settings have their arrow in a circle at the end: in the middle of it. */
+.mod-macos:not(.is-mobile) .mod-settings {
+  --dropdown-background-position: var(--inset-end) 0.65em top 50%, var(--inset-end) 0.15em top 50%, 0 0;
+}
+
+/* A field shows that it is in use by its line alone. */
+:is(textarea, input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="datetime-local"]):is(:active, :focus, :focus-visible) {
+  box-shadow: none;
+  border-color: var(--td-color-border-strong);
+}
+
+:is(textarea, input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"]):not(.prompt-input, .metadata-input-text) {
+  border-color: var(--td-color-border-field);
+}
+
+:is(textarea, input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"]):not(.prompt-input, .metadata-input-text):is(:focus, :focus-visible) {
+  border-color: var(--td-color-text-secondary);
+}
+
+/* Tips and notices */
+
+.tooltip,
+.notice {
+  border: var(--td-outline);
+  box-shadow: var(--td-shadow);
+}
+
+.tooltip .tooltip-arrow {
+  display: none;
+}
+
+.theme-light .notice progress[value]::-webkit-progress-bar {
+  background-color: var(--td-color-border-strong);
+  box-shadow: none;
+}
+
+.notice-cta {
+  font-weight: 500;
+}
+
+/* Previews of notes */
+
+.popover {
+  background-color: var(--td-color-bg-pane);
+  border: var(--td-outline);
+  border-radius: 16px;
+  box-shadow: var(--td-shadow);
+}
+
+/* They come and go softly. Only by how clear they are: Obsidian measures a menu to place it. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu,
+  .suggestion-container,
+  .prompt,
+  .modal:not(.mod-settings) {
+    animation: td-appear 100ms var(--td-ease);
+  }
+}
+
+@keyframes td-appear {
+  from { opacity: 0; }
+}
+
+.td-hide-descriptions .setting-item:not(.setting-item-heading) .setting-item-description:not(:has(a, button)) {
+  display: none;
+}

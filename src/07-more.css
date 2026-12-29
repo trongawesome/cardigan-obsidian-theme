@@ -1,0 +1,316 @@
+/* Boards, graphs, tables of notes, plugins, phones. */
+
+/* Canvas */
+
+.canvas-node-container {
+  border-radius: 12px;
+  border-width: 1.5px;
+  box-shadow: none;
+}
+
+.canvas-node.is-focused .canvas-node-container,
+.canvas-node.is-selected .canvas-node-container {
+  box-shadow: 0 0 0 2px var(--td-color-focus-ring);
+  border-color: transparent;
+}
+
+.canvas-node-group {
+  border-radius: 16px;
+}
+
+.canvas-controls {
+  gap: 8px;
+}
+
+.canvas-control-group,
+.canvas-menu,
+.canvas-card-menu {
+  background-color: var(--td-color-bg-popover);
+  border: var(--td-outline);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.canvas-control-group {
+  overflow: hidden;
+}
+
+/* A note on a board is a card, not a quotation. */
+.canvas-node-content.markdown-embed {
+  background-color: var(--td-color-bg-pane);
+  border-radius: 0;
+}
+
+/* Graph */
+
+.graph-controls {
+  background-color: var(--td-color-bg-popover);
+  border: var(--td-outline);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.graph-controls.is-close {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Tables of notes */
+
+.bases-toolbar {
+  border-bottom-color: var(--td-color-border-subtle);
+}
+
+/* Lines between rows only, as in every table here: none at the sides of one in a note. */
+.workspace-leaf-content[data-type] :is(.block-language-base, .bases-embed) .bases-view[data-view-type="table"] {
+  border-inline-width: 0;
+}
+
+.bases-search-results-count,
+.bases-toolbar-result-count {
+  color: var(--td-color-text-secondary);
+}
+
+.bases-view :is(.internal-link, .external-link) {
+  text-decoration-color: var(--td-link-line);
+  text-underline-offset: 3px;
+}
+
+/* Dataview */
+
+.table-view-table > thead > tr > th {
+  border-bottom: 1px solid var(--background-modifier-border);
+  color: var(--td-color-text-muted);
+  font-size: var(--table-header-size);
+  font-weight: 500;
+}
+
+.markdown-rendered table.dataview tbody > tr:hover {
+  background-color: var(--td-color-bg-hover);
+}
+
+.dataview.small-text {
+  color: var(--td-color-text-secondary);
+  font-size: 0.875em;
+}
+
+/* Calendar */
+
+#calendar-container {
+  --color-background-day: transparent;
+  --color-background-day-empty: transparent;
+  --color-background-day-active: var(--td-color-brand-solid);
+  --color-background-day-hover: var(--td-color-bg-hover);
+  --color-dot: var(--td-color-brand-icon);
+  --color-arrow: var(--td-color-text-secondary);
+  --color-button: var(--td-color-text-secondary);
+  --color-text-title: var(--td-color-text-primary);
+  --color-text-heading: var(--td-color-text-secondary);
+  --color-text-day: var(--td-color-text-primary);
+  --color-text-today: var(--td-color-accent-text);
+  --color-text-weeknum: var(--td-color-text-secondary);
+}
+
+#calendar-container .day {
+  border-radius: 12px;
+}
+
+#calendar-container .day.active {
+  color: var(--td-color-brand-label);
+}
+
+/* Kanban */
+
+.kanban-plugin {
+  background-color: transparent;
+}
+
+.kanban-plugin__lane {
+  border: 0;
+  border-radius: 16px;
+  background-color: var(--td-color-bg-hover);
+}
+
+.kanban-plugin__item {
+  border: 1px solid var(--td-color-border-popover);
+  border-radius: 12px;
+  background-color: var(--td-color-bg-pane);
+}
+
+.kanban-plugin__item-content-wrapper {
+  background-color: transparent;
+}
+
+/* Plugins that Minimal takes care of as well */
+
+.block-language-chart canvas,
+.block-language-dataviewjs canvas {
+  margin-block: 1em;
+}
+
+body #cMenuModalBar {
+  border: 1px solid var(--td-color-border-popover);
+  border-radius: 999px;
+  background-color: var(--td-color-bg-popover);
+  box-shadow: none;
+}
+
+body #cMenuModalBar .cMenuCommandItem {
+  border-radius: 999px;
+}
+
+.MySnippets-statusbar-menu .menu-item .MS-OpenSnippet {
+  width: auto;
+  height: auto;
+  margin-inline-start: 0;
+  padding: 4px 6px;
+  background-color: transparent;
+}
+
+[data-type="git-view"] .opener {
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+[data-type="git-view"] .tree-item-self {
+  border-radius: 12px;
+}
+
+[data-type="git-view"] .commit-msg {
+  padding: 8px 14px;
+}
+
+.hider-vault .nav-folder.mod-root > .nav-folder-title {
+  height: 4px;
+}
+
+body .cm-heading-marker {
+  padding-inline-start: 10px;
+  cursor: var(--cursor);
+}
+
+/* Sortable draws its arrows as a background, which would lie on the line of the cell. */
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6) th[sortable-style],
+body .table-view-table > thead > tr > th {
+  background-position: right 6px center;
+  background-repeat: no-repeat;
+  cursor: var(--cursor);
+}
+
+.zoom-plugin-header {
+  justify-content: center;
+  max-width: 100%;
+  margin: 8px auto;
+  padding: 0;
+  font-size: var(--font-ui-small);
+}
+
+.zoom-plugin-header > .zoom-plugin-title {
+  overflow: hidden;
+  max-width: 15em;
+  color: var(--td-color-text-muted);
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+.zoom-plugin-header > .zoom-plugin-delimiter {
+  padding: 0 4px;
+  color: var(--td-color-text-secondary);
+}
+
+/* A heading has a line below it, which round corners would bend. */
+.style-settings-container .style-settings-heading {
+  border-radius: 0;
+}
+
+.style-settings-container .themed-color-wrapper > div {
+  border-radius: 12px;
+}
+
+.dataview.dataview-error-box {
+  min-height: 0;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--td-color-bg-hover);
+}
+
+.dataview.small-text {
+  color: var(--td-color-text-secondary);
+}
+
+/* Phones and tablets */
+
+/* Obsidian has colors of its own for a phone in the dark. These are the ones of the theme again. */
+.is-mobile.theme-dark {
+  --tag-background: transparent;
+  --background-modifier-message: var(--td-color-bg-popover);
+  --modal-border-color: var(--td-color-border-popover);
+  --modal-background: var(--td-color-bg-pane);
+  --interactive-normal: var(--td-tint);
+  --interactive-hover: var(--td-tint-hover);
+  --setting-items-background: transparent;
+  --setting-items-divider-color: var(--td-color-border-subtle);
+}
+
+.is-tablet.theme-dark {
+  --titlebar-background: var(--td-frame-ground, var(--td-ground));
+  --titlebar-background-focused: var(--td-frame-ground, var(--td-ground));
+}
+
+.is-mobile {
+  --td-nav-row: 40px;
+}
+
+.is-phone {
+  --td-gap: 0px;
+  --td-radius-pane: 0px;
+  --inline-title-size: 2em;
+}
+
+/* The buttons of a note lie together on one pill here. */
+.is-phone .mod-root .view-header .view-actions .clickable-icon.view-action {
+  background-color: transparent;
+}
+
+/* A click is a finger here: nothing waits for a pointer. */
+.is-mobile .nav-folder-title:hover::before {
+  opacity: 1;
+}
+
+.is-mobile .nav-folder-title:hover .collapse-icon {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"],
+  .td-focus-mode * {
+    transition: none;
+  }
+}
+
+.is-tablet .workspace-drawer.mod-primary.is-pinned {
+  width: var(--mobile-left-sidebar-width, 280pt);
+}
+
+.is-tablet .workspace-drawer.mod-secondary.is-pinned {
+  width: var(--mobile-right-sidebar-width, 240pt);
+}
+
+.td-no-mobile-toolbar .mobile-toolbar {
+  display: none;
+}
+
+/* Where the system picks the colors, a tint shows nothing: the marks of what is on are lines. */
+@media (forced-colors: active) {
+  .tree-item-self.is-active,
+  .workspace-tab-header.is-active .workspace-tab-header-inner,
+  .suggestion-item.is-selected,
+  .menu-item.selected {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  input[type="checkbox"]:checked {
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,952 @@
+/* The frame: both sidebars and the tabs on the bare ground, and only what one works in on rounded cards. */
+
+.app-container,
+.workspace,
+.horizontal-main-container,
+.workspace-fake-target-overlay {
+  background-color: var(--td-ground);
+}
+
+.workspace-split.mod-root {
+  background-color: transparent;
+  padding: 0 var(--td-gap) var(--td-gap);
+  gap: var(--td-gap);
+}
+
+.workspace-split.mod-root .workspace-split {
+  background-color: transparent;
+  gap: var(--td-gap);
+}
+
+.workspace-split.mod-primary-split,
+.workspace-split.mod-secondary-split {
+  background-color: transparent;
+}
+
+.mod-root .workspace-tabs > .workspace-tab-container,
+.td-side-cards:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs > .workspace-tab-container {
+  background-color: var(--td-color-bg-pane);
+  border: var(--td-frame-line, 0 solid transparent);
+  border-radius: var(--td-radius-pane);
+}
+
+:is(.mod-primary-split, .mod-secondary-split) .workspace-tabs .workspace-leaf {
+  background-color: transparent;
+}
+
+/* The lines of the sidebars are half a pixel wide, and one pixel on a screen that has no halves: a border does that, a box would be gone. */
+body {
+  --td-side-line: 0.5px solid color-mix(in srgb, var(--td-color-sidebar-text) 32%, transparent);
+}
+
+/* A thin line between the parts of a sidebar that are below each other. */
+body:not(.td-side-cards) :is(.mod-primary-split, .mod-secondary-split) > .workspace-tabs ~ .workspace-tabs {
+  padding-top: 9px;
+}
+
+body:not(.td-side-cards) :is(.mod-primary-split, .mod-secondary-split) > .workspace-tabs ~ .workspace-tabs::before {
+  content: "";
+  position: absolute;
+  inset: 0 12px auto;
+  border-top: var(--td-side-line);
+  pointer-events: none;
+}
+
+/* Or each part on a card like the notes, on both sides, with the same space around it, unless the sidebar is closed. */
+.td-side-cards:not(.is-mobile) .workspace-split.mod-secondary-split:not(.is-sidedock-collapsed) {
+  padding-inline-end: var(--td-gap);
+}
+
+.td-side-cards:not(.is-mobile) .workspace-split.mod-primary-split:not(.is-sidedock-collapsed) {
+  padding-inline-start: var(--td-gap);
+}
+
+.td-side-cards:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs > .workspace-tab-container {
+  margin-bottom: var(--td-gap);
+}
+
+/* Between two panes: nothing, until the pointer is there. */
+.workspace-leaf-resize-handle {
+  border-radius: 999px;
+}
+
+.mod-root .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle,
+.mod-root.mod-vertical > * > .workspace-leaf-resize-handle,
+.mod-primary-split > .workspace-leaf-resize-handle,
+.mod-secondary-split > .workspace-leaf-resize-handle {
+  top: var(--header-height);
+  bottom: var(--td-gap);
+  height: auto;
+}
+
+/* Tabs */
+
+.workspace-tabs .workspace-tab-header-container {
+  border-bottom: 0;
+}
+
+/* A color for the top of the window is for the top row only. */
+.mod-sidedock .workspace-tabs.mod-top .workspace-tab-header-container,
+.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .mod-sidedock .sidebar-toggle-button.mod-secondary {
+  background-color: var(--tab-container-background);
+}
+
+/* It goes on over the gaps beside a card. */
+.mod-root .workspace-tabs.mod-top .workspace-tab-header-container {
+  box-shadow: calc(-1 * var(--td-gap)) 0 var(--tab-container-background), var(--td-gap) 0 var(--tab-container-background);
+}
+
+.is-translucent .mod-root .workspace-tabs.mod-top .workspace-tab-header-container {
+  box-shadow: none;
+}
+
+.mod-root .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
+  background-color: var(--td-ground);
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  margin: 6px -6px;
+  padding: 0 4px;
+}
+
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  padding: 0 2px;
+}
+
+.workspace-tab-header-container .workspace-tab-header,
+.workspace-tab-header-container .workspace-tab-header.is-active,
+.workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+  box-shadow: none;
+}
+
+.workspace-tab-header-container .workspace-tab-header::before,
+.workspace-tab-header-container .workspace-tab-header::after,
+.workspace .mod-root .workspace-tab-header-inner::after {
+  display: none;
+}
+
+.mod-root .workspace-tab-header-inner {
+  padding-inline: 12px 5px;
+}
+
+.workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+
+.workspace-tab-header-status-icon,
+.workspace-tab-header-inner-close-button {
+  border-radius: 999px;
+}
+
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list {
+  padding-block: 6px;
+}
+
+.workspace-tab-header-new-tab .clickable-icon,
+.workspace-tab-header-tab-list .clickable-icon,
+.sidebar-toggle-button .clickable-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.mod-primary-split .workspace-tab-header-container .workspace-tab-header-container-inner,
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 6px 0;
+  gap: 2px;
+}
+
+.mod-primary-split .workspace-tab-header-container .workspace-tab-header,
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header {
+  width: 36px;
+  border-radius: 12px;
+}
+
+.mod-primary-split .workspace-tab-header-inner,
+.mod-secondary-split .workspace-tab-header-inner {
+  justify-content: center;
+  padding: 0;
+}
+
+.mod-primary-split .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-primary-split .workspace-tab-header-container .workspace-tab-header.is-active:hover,
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+  background-color: var(--td-active);
+}
+
+.mod-primary-split .workspace-tab-header.is-active .workspace-tab-header-inner,
+.mod-secondary-split .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+}
+
+.mod-primary-split .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--td-icon-on);
+}
+
+.td-colorful-active :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.td-colorful-active .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.td-colorful-active .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button,
+.td-colorful-active.is-focused .workspace-tab-header-container .workspace-tab-header.is-active {
+  color: var(--td-active-text);
+}
+
+body:not(.is-mobile) .sidebar-toggle-button {
+  padding-block: 0;
+  align-items: center;
+}
+
+/* A square tab, and tabs like index cards: the active one is a part of the card below it. */
+
+:is(.td-tabs-square, .td-tabs-index-square) .mod-root,
+.td-side-tabs-square :is(.mod-primary-split, .mod-secondary-split) {
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+}
+
+:is(.td-tabs-index, .td-tabs-index-square) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  margin-bottom: 0;
+}
+
+:is(.td-tabs-index, .td-tabs-index-square) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container {
+  padding-inline-start: var(--td-radius-pane);
+}
+
+:is(.td-tabs-index, .td-tabs-index-square) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--td-color-bg-pane);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.td-colorful-active:is(.td-tabs-index, .td-tabs-index-square, .td-tabs-text, .td-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active,
+.td-colorful-active:is(.td-tabs-index, .td-tabs-index-square, .td-tabs-text, .td-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active :is(.workspace-tab-header-inner-close-button, .workspace-tab-header-inner-icon) {
+  color: var(--td-color-accent-text);
+}
+
+:is(.td-tabs-index, .td-tabs-index-square) .workspace-tab-header-container {
+  --td-color-bg-pane: var(--td-base-pane);
+}
+
+/*
+ * Stacked tabs: every note is a card, made of the edge with its title and the page after it, with the gap between two of
+ * them. The edges go over the pages before them, so that each one brings the gap along, and rounds off what it covers.
+ * Sides are named left and right here, as the text of an edge runs downward.
+ */
+.workspace .mod-root .workspace-tabs.mod-stacked > .workspace-tab-container {
+  background-color: transparent;
+  border-width: 0;
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header {
+  width: calc(var(--tab-stacked-header-width) + var(--td-gap));
+  padding-left: var(--td-gap);
+  background-color: var(--td-stack-ground, var(--td-ground));
+  /* No seam before its page where the width is not a whole number of pixels. */
+  box-shadow: 1px 0 var(--td-color-bg-pane);
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:first-child {
+  width: var(--tab-stacked-header-width);
+  padding-left: 0;
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header .workspace-tab-header-inner {
+  height: 100%;
+  padding-bottom: 8px; /* As at the top: the X is as far from its end of the card as the icon from the other. */
+  background-color: var(--td-color-bg-pane);
+  border: var(--td-frame-line, 0 solid transparent);
+  border-right-width: 0;
+  border-radius: var(--td-radius-pane) 0 0 var(--td-radius-pane);
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-leaf {
+  border: var(--td-frame-line, 0 solid transparent);
+  border-left-width: 0;
+  border-radius: 0 var(--td-radius-pane) var(--td-radius-pane) 0;
+}
+
+/* Under the mouse an edge gets a touch lighter: less than a row does, as it is so much larger. Obsidian takes its color away, which would show the darker ground. */
+@media (hover: hover) {
+  .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:hover .workspace-tab-header-inner {
+    --td-stack-hover: color-mix(in srgb, var(--td-color-bg-hover) 60%, transparent);
+    background: linear-gradient(var(--td-stack-hover), var(--td-stack-hover)) var(--td-color-bg-pane);
+  }
+
+  .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:hover .workspace-tab-header-inner-icon {
+    color: color-mix(in srgb, var(--td-icon-on) 15%, var(--td-color-text-secondary));
+  }
+}
+
+/* Where the ground lets the desktop through, a gap still has to cover the page below it. */
+.is-translucent {
+  --td-stack-ground: var(--td-color-bg-app);
+}
+
+/* The end of the card before: the ground, but for a rounded shape. */
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:not(:first-child)::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 100% 0 auto;
+  width: calc(2 * var(--td-radius-pane));
+  height: auto;
+  background: none;
+  border: var(--td-frame-line, 0 solid transparent);
+  border-left-width: 0;
+  border-radius: 0 var(--td-radius-pane) var(--td-radius-pane) 0;
+  box-shadow: 0 0 0 var(--td-radius-pane) var(--td-stack-ground, var(--td-ground));
+  clip-path: inset(0 0 0 50%);
+  pointer-events: none;
+}
+
+/* The right edge of the last card, where it goes on beyond what is shown. Only seen when cards have lines around them. */
+.workspace .mod-root .workspace-tabs.mod-stacked::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: var(--header-height) 0 0 auto;
+  width: calc(2 * var(--td-radius-pane));
+  border: var(--td-frame-line, 0 solid transparent);
+  border-left-width: 0;
+  border-radius: 0 var(--td-radius-pane) var(--td-radius-pane) 0;
+  clip-path: inset(0 0 0 50%);
+  pointer-events: none;
+}
+
+/* Panes from edge to edge have a line between two notes. */
+:is(.td-frame-lines, .td-frame-plain) .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:not(:first-child) .workspace-tab-header-inner.workspace-tab-header-inner {
+  border-left: 1px solid var(--td-color-border-popover);
+}
+
+.td-tabs-underline .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -2px var(--td-color-brand-icon);
+}
+
+.td-tabs-text .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+}
+
+.td-tabs-text .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--td-color-text-primary);
+  font-weight: 700;
+}
+
+/* The title along the edge */
+
+.tab-stack-top-flipped {
+  --tab-stacked-text-transform: rotate(180deg);
+  --tab-stacked-text-align: end;
+}
+
+.tab-stack-bottom {
+  --tab-stacked-text-transform: rotate(180deg);
+}
+
+.tab-stack-bottom-flipped {
+  --tab-stacked-text-align: end;
+}
+
+.tab-stack-center,
+.tab-stack-center-flipped {
+  --tab-stacked-text-align: center;
+}
+
+.tab-stack-center-flipped {
+  --tab-stacked-text-transform: rotate(180deg);
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner-close-button {
+  order: calc(9 + 9 * var(--td-spine-order, 0));
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-status-container {
+  order: 8;
+}
+
+/* Tabs in the sidebars: other shapes, and names. */
+
+.td-side-tabs-wide :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+  flex: 1 1 auto;
+}
+
+.td-side-tabs-wide :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header {
+  flex: 1 1 0;
+  width: auto;
+}
+
+.td-side-tabs-wide :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-spacer {
+  flex: 0 0 0;
+}
+
+.td-side-tabs-square :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header {
+  border-radius: 0;
+}
+
+.td-side-tabs-underline :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active,
+.td-side-tabs-underline :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: inset 0 -2px var(--td-color-brand-icon);
+}
+
+:is(.td-side-tabs-index, .td-side-tabs-index-square) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
+  padding-bottom: 0;
+}
+
+:is(.td-side-tabs-index, .td-side-tabs-index-square) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active,
+:is(.td-side-tabs-index, .td-side-tabs-index-square) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+  border-radius: 12px 12px 0 0;
+  background-color: var(--td-color-bg-pane);
+}
+
+/* Without a card for it to be a part of there is a line. */
+:is(.td-side-tabs-index, .td-side-tabs-index-square):not(.td-side-cards) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active,
+:is(.td-side-tabs-index, .td-side-tabs-index-square):not(.td-side-cards) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--td-color-border-strong);
+  clip-path: inset(0 0 1px);
+}
+
+:is(.td-side-tabs-index, .td-side-tabs-index-square):not(.td-side-cards) :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container {
+  border-bottom: 1px solid var(--td-color-border-strong);
+}
+
+.td-side-tabs-index-square :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.workspace-tab-header.is-active {
+  border-radius: 0;
+}
+
+:is(.td-side-tabs-index, .td-side-tabs-index-square, .td-side-tabs-underline).td-colorful-active :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--td-color-sidebar-icon);
+}
+
+.tab-names-on :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner-title,
+.tab-names-single :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header:only-child .workspace-tab-header-inner-title,
+.td-labeled-nav .mod-primary-split .mod-top .workspace-tab-header-inner-title {
+  display: inline-block;
+}
+
+.tab-names-on :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header,
+.tab-names-single :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header:only-child {
+  width: auto;
+  max-width: 100%;
+}
+
+.tab-names-on :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-inner,
+.tab-names-single :is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header:only-child .workspace-tab-header-inner {
+  gap: 6px;
+  padding-inline: 10px 12px;
+}
+
+/* The icons of a lower list begin where its line and its rows do. */
+:is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
+  padding-inline: 12px;
+}
+
+/*
+ * One tab alone has nothing to switch to: its row is out of sight, and the list starts at the top. The row is there again,
+ * over the buttons of the list, while a tab is being dragged, so that a second one can be put beside it, and when the
+ * pointer rests on the upper edge: from there the tab can be dragged away, and it has its menu. What is being dragged must
+ * stay in the page, so the row is never taken out with "display".
+ */
+body:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container {
+  position: absolute;
+  z-index: 2;
+  inset: 1px 0 auto;
+  height: 11px;
+  overflow: hidden;
+  opacity: 0;
+  background-color: var(--td-color-bg-app);
+}
+
+.td-side-cards:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container {
+  border-radius: var(--td-radius-pane) var(--td-radius-pane) 0 0;
+  background-color: var(--td-color-bg-pane);
+}
+
+body:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container:hover,
+body.is-grabbing:not(.is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single, :has(.is-being-dragged)) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container {
+  height: var(--header-height);
+  opacity: 1;
+}
+
+body:not(.is-grabbing, .is-mobile, .td-lone-tab, .tab-names-on, .tab-names-single) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs:not(.mod-top):has(.workspace-tab-header:only-child) > .workspace-tab-header-container:hover {
+  transition: height 0s, opacity 120ms var(--td-ease);
+  transition-delay: 250ms !important;
+}
+
+/* The sidebar's tabs as a list with names. The empty row above it is for the buttons of the window. */
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-container {
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  padding: var(--header-height) 8px 8px;
+}
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-container::before {
+  -webkit-app-region: drag;
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-height);
+}
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-container-inner.workspace-tab-header-container-inner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-container .workspace-tab-header {
+  width: 100%;
+  max-width: none;
+  height: var(--td-nav-row);
+}
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-inner {
+  justify-content: start;
+  gap: 8px;
+  padding-inline: 10px;
+  font-size: var(--nav-item-size);
+}
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-inner-title {
+  color: var(--td-color-text-primary);
+}
+
+.td-labeled-nav.td-colorful-active:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--td-active-text);
+}
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-spacer {
+  display: none;
+}
+
+.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .sidebar-toggle-button {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline-end: 0;
+  height: var(--header-height);
+}
+
+/* Ribbon */
+
+.workspace-ribbon,
+.workspace-ribbon.mod-primary,
+.workspace-ribbon.mod-primary::before {
+  background-color: var(--titlebar-background);
+  border: 0;
+}
+
+/* A line between it and the sidebar, unless a card is beside it, which has an edge of its own. The clear one on the other side keeps the icons centered. */
+:where(body:not(.td-side-cards)) .workspace-ribbon.mod-primary:not(.is-collapsed) {
+  border-inline: var(--td-side-line);
+  border-inline-start-color: transparent;
+}
+
+:is(.td-frame-lines, .td-frame-plain) .workspace-ribbon.mod-primary.is-collapsed {
+  border-inline: var(--td-side-line);
+  border-inline-start-color: transparent;
+}
+
+.side-dock-ribbon-action {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+/* It comes out of the left edge, or in the lower corner, when the pointer is there. */
+
+:is(.td-ribbon-expand, .td-ribbon-corner, .td-ribbon-corner-column):not(.is-mobile) {
+  --ribbon-width: 0px;
+}
+
+:is(.td-ribbon-expand, .td-ribbon-corner, .td-ribbon-corner-column):not(.is-mobile) .workspace-ribbon.mod-primary {
+  position: fixed;
+  z-index: 40;
+  width: 44px;
+  margin: 0;
+  flex-basis: 44px;
+  opacity: 0;
+  border: 1px solid var(--td-color-border-popover);
+  background-color: var(--td-color-bg-popover);
+  transition: opacity 120ms var(--td-ease) 200ms, translate 120ms var(--td-ease) 200ms;
+}
+
+:is(.td-ribbon-expand, .td-ribbon-corner, .td-ribbon-corner-column):not(.is-mobile) .workspace-ribbon.mod-primary:is(:hover, :focus-within) {
+  opacity: 1;
+  translate: none;
+  transition-delay: 0ms;
+}
+
+:is(.td-ribbon-expand, .td-ribbon-corner, .td-ribbon-corner-column):not(.is-mobile) .workspace-ribbon.mod-primary :is(.sidebar-toggle-button, .workspace-ribbon-collapse-btn) {
+  display: none;
+}
+
+:is(.td-ribbon-expand, .td-ribbon-corner, .td-ribbon-corner-column):not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  content: none;
+}
+
+/* All but a strip of 10px waits outside of the window. */
+.td-ribbon-expand:not(.is-mobile) .workspace-ribbon.mod-primary {
+  inset: var(--header-height) auto 5px 0;
+  height: auto;
+  padding: 6px 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 16px;
+  border-end-end-radius: 16px;
+  translate: -34px 0;
+}
+
+.td-ribbon-corner:not(.is-mobile) .workspace-ribbon.mod-primary {
+  inset: auto auto 0 0;
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  height: 44px;
+  padding: 0 6px;
+  border-start-end-radius: 16px;
+}
+
+.td-ribbon-corner:not(.is-mobile) .workspace-ribbon.mod-primary :is(.side-dock-actions, .side-dock-settings) {
+  flex-direction: row;
+  margin: 0;
+}
+
+.td-ribbon-corner-column:not(.is-mobile) .workspace-ribbon.mod-primary {
+  inset: auto auto 0 0;
+  height: auto;
+  max-height: calc(100% - var(--header-height));
+  padding: 6px 0;
+  border-start-end-radius: 16px;
+}
+
+/* The top of a note: its toolbar is a row of circles. */
+
+.view-header-title-container:not(.mod-at-end)::after {
+  display: none;
+}
+
+.view-header-title,
+.view-header-title-parent {
+  text-overflow: ellipsis;
+}
+
+.view-header-title {
+  color: var(--td-title-color-quiet, inherit);
+}
+
+.workspace-leaf.mod-active .view-header-title {
+  color: var(--td-title-color, inherit);
+}
+
+:is(.td-title-hover, .td-title-hidden):not(.is-phone) .mod-root .view-header-title-container {
+  opacity: 0;
+  transition: opacity 120ms var(--td-ease);
+}
+
+.td-title-hover:not(.is-phone) .mod-root .workspace-tab-header-container:hover + .workspace-tab-container .view-header-title-container,
+.td-title-hover:not(.is-phone) .mod-root .view-header:hover .view-header-title-container,
+:is(.td-title-hover, .td-title-hidden):not(.is-phone) .mod-root .view-header-title-container:focus-within {
+  opacity: 1;
+}
+
+.mod-root .workspace-leaf-content {
+  --header-height: 48px;
+}
+
+.mod-root .view-header {
+  padding-inline: 12px;
+}
+
+.view-header-title-parent {
+  color: var(--td-color-text-secondary);
+}
+
+.view-header-nav-buttons .clickable-icon,
+.view-actions .clickable-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.view-actions {
+  gap: 8px;
+}
+
+.mod-root .view-actions .clickable-icon {
+  background-color: var(--td-tint);
+  color: var(--td-color-text-secondary);
+}
+
+.mod-root .view-actions .clickable-icon.is-active {
+  color: var(--td-icon-on);
+}
+
+@media (hover: hover) {
+  .mod-root .view-actions .clickable-icon:hover {
+    background-color: var(--td-tint-hover);
+    color: var(--td-color-text-primary);
+  }
+}
+
+.td-plain-toolbar .mod-root .view-actions .clickable-icon:not(:hover) {
+  background-color: transparent;
+}
+
+.td-plain-toolbar .view-actions {
+  gap: 0;
+}
+
+/* The foot of the sidebar: settings, the vault as an outlined pill, help. */
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  background-color: transparent;
+  border-top: 0;
+  gap: 8px;
+  padding: 8px 12px 12px;
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions {
+  display: contents;
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon {
+  flex: none;
+  order: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background-color: var(--td-tint);
+  color: var(--td-color-sidebar-textStrong);
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:last-child {
+  order: 0;
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  order: 1;
+  height: 32px;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px;
+  border: 1.5px solid var(--td-color-border-subtle);
+  border-radius: 999px;
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher .workspace-drawer-vault-switcher-icon {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:hover {
+    background-color: var(--td-tint-hover);
+  }
+
+  body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-switcher-icon {
+    color: inherit;
+  }
+}
+
+body.td-hide-vault:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  display: none;
+}
+
+body.hide-help:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:first-child,
+body.hide-settings:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:last-child {
+  display: none;
+}
+
+/* The same row above the files. */
+body.td-vault-top:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  order: 0;
+  position: absolute;
+  z-index: 6;
+  top: var(--header-height);
+  inset-inline: 0;
+  padding-block: 4px 8px;
+}
+
+body.td-vault-top:not(.is-mobile, .td-labeled-nav) .mod-primary-split .mod-top .workspace-tab-container {
+  margin-top: 44px;
+}
+
+body.td-vault-top.td-labeled-nav:not(.is-mobile) .mod-primary-split .mod-top .workspace-tab-header-container {
+  padding-top: calc(var(--header-height) + 44px);
+}
+
+/* Title bar */
+
+.td-hide-window-title .titlebar-text {
+  display: none;
+}
+
+body:not(.is-mobile) :is(.workspace-tab-header-container, .titlebar) :is(.sidebar-toggle-button, .titlebar-button, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+  color: var(--td-frame-icon, var(--icon-color));
+}
+
+body:not(.is-mobile) :is(.sidebar-toggle-button, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list) .clickable-icon:not(:hover) {
+  color: var(--td-frame-icon, var(--icon-color));
+}
+
+/* Status bar: a pill over the corner of the last card. What is scrolled there gets out from under it. */
+
+body:not(.is-mobile, .td-status-full, .td-status-hidden) .mod-secondary-split .workspace-tabs:last-child .view-content {
+  padding-bottom: 48px;
+}
+
+.status-bar {
+  inset-inline-end: calc(var(--td-gap) + 10px);
+  bottom: calc(var(--td-gap) + 10px);
+  min-height: 28px;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 8px;
+}
+
+body:not(.is-fullscreen) .status-bar {
+  padding-inline-end: 8px;
+}
+
+.status-bar-item {
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+
+.status-bar-item .svg-icon {
+  --icon-size: 14px;
+}
+
+.td-status-text .status-bar {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.td-status-full .status-bar {
+  position: static;
+  border-width: 0;
+  border-radius: 0;
+  background-color: var(--td-ground);
+}
+
+.td-status-hidden .status-bar {
+  display: none;
+}
+
+/* Lines around the cards */
+
+.td-card-lines {
+  --td-frame-line: 1px solid var(--td-color-border-popover);
+}
+
+/* Panes from edge to edge */
+
+.td-frame-lines,
+.td-frame-plain {
+  --td-gutter: 0px;
+  --td-radius-pane: 0px;
+}
+
+body.td-frame-lines,
+body.td-frame-plain {
+  --td-gap: 0px;
+}
+
+:is(.td-frame-lines, .td-frame-plain) .workspace-tabs > .workspace-tab-container.workspace-tab-container {
+  border-width: 0;
+  border-radius: 0;
+}
+
+.td-frame-lines {
+  --divider-width: 1px;
+  --divider-color: var(--td-color-border-popover);
+}
+
+.td-frame-lines .workspace-tabs .workspace-tab-header-container {
+  border-bottom: 1px solid var(--td-color-border-popover);
+}
+
+/* A sidebar with colors of its own needs a ground of its own as well. */
+.theme-light.td-light-contrast:not(.is-translucent) :is(.workspace-split.mod-primary-split, .workspace-ribbon.mod-primary) {
+  background-color: var(--td-color-bg-app);
+}
+
+/* A window that lets the desktop through: the ground does, the cards do not. */
+
+.is-translucent:not(.is-fullscreen) :is(.workspace, .horizontal-main-container, .mod-root .workspace-tab-header-container) {
+  background-color: transparent;
+}
+
+/* Focus mode */
+
+.td-focus-mode:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container > :not(.sidebar-toggle-button, .workspace-tab-header-spacer),
+.td-focus-mode:not(.is-mobile) .mod-root .view-header > *,
+.td-focus-mode:not(.is-mobile) .status-bar {
+  opacity: 0;
+  transition: opacity 180ms var(--td-ease);
+}
+
+.td-focus-mode:not(.is-mobile) .mod-root .workspace-tabs .workspace-tab-header-container:is(:hover, :focus-within) > *,
+.td-focus-mode:not(.is-mobile) .mod-root .view-header:is(:hover, :focus-within) > *,
+.td-focus-mode:not(.is-mobile) .status-bar:is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+/* Motion */
+
+.td-motion-fast .workspace-split,
+.td-motion-fast .workspace-ribbon {
+  transition-duration: 70ms !important;
+}
+
+.td-motion-fast *,
+.td-motion-fast *::before,
+.td-motion-fast *::after {
+  animation-duration: 80ms !important;
+}
+
+.td-motion-off *,
+.td-motion-off *::before,
+.td-motion-off *::after {
+  transition-duration: 0ms !important;
+  transition-delay: 0ms !important;
+  animation-duration: 1ms !important;
+}
+
+/* Dropping a tab */
+
+.workspace-drop-overlay::before {
+  background-color: color-mix(in srgb, var(--td-color-brand-wash) 30%, transparent);
+  border-radius: var(--td-radius-pane);
+  opacity: 1;
+}
+
+/* An empty tab */
+
+.empty-state-title {
+  font-weight: 700;
+}
+
+.empty-state-action {
+  color: var(--td-color-accent-text);
+  font-weight: 500;
+}
+
+/* The buttons and the bar that lie over a note on a phone: of the frame's color in light mode as they are in dark, or they are not seen as buttons. */
+.theme-light.is-phone.is-floating-nav :is(.view-header, .mobile-navbar) {
+  --raised-background: color-mix(in srgb, var(--td-color-bg-app) 85%, transparent);
+}
+
+.is-phone.is-floating-nav :is(.view-header, .mobile-navbar) {
+  --raised-shadow: 0 0 0 0.5px var(--td-color-border-popover);
+}

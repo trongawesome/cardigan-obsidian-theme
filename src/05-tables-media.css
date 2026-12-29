@@ -1,0 +1,685 @@
+/*
+ * Tables, pictures and other blocks: how wide they are, their lines, and cards. Every class here works on the body, from an
+ * option, and in the cssclasses of a note, where it wins over the option. So most of them only set a variable.
+ */
+
+.workspace-leaf-content[data-type="markdown"] > .view-content {
+  container-type: inline-size;
+}
+
+/* Widths. "Maximum" is a share of the pane (`cqw`), and nothing is ever narrower than the text. */
+
+body {
+  --td-edge-to-edge: calc(100cqw - 32px);
+}
+
+:is(.markdown-source-view, .markdown-preview-view).wide {
+  --file-line-width: var(--td-wide);
+}
+
+:is(.markdown-source-view, .markdown-preview-view).max {
+  --file-line-width: var(--td-max);
+}
+
+.table-default-width { --td-table: 0px; }
+.table-wide { --td-table: var(--td-wide); }
+.table-max { --td-table: var(--td-max); }
+.table-100 { --td-table: var(--td-edge-to-edge); }
+
+.img-default-width { --td-img: 0px; }
+.img-wide { --td-img: var(--td-wide); }
+.img-max { --td-img: var(--td-max); }
+.img-100 { --td-img: var(--td-edge-to-edge); }
+
+.iframe-default-width { --td-iframe: 0px; }
+.iframe-wide { --td-iframe: var(--td-wide); }
+.iframe-max { --td-iframe: var(--td-max); }
+.iframe-100 { --td-iframe: var(--td-edge-to-edge); }
+
+.chart-default-width { --td-chart: 0px; }
+.chart-wide { --td-chart: var(--td-wide); }
+.chart-max { --td-chart: var(--td-max); }
+.chart-100 { --td-chart: var(--td-edge-to-edge); }
+
+.map-default-width { --td-map: 0px; }
+.map-wide { --td-map: var(--td-wide); }
+.map-max { --td-map: var(--td-max); }
+.map-100 { --td-map: var(--td-edge-to-edge); }
+
+/* Wider than the text, on both sides alike. The first number is what the block wants, the second what the pane has. */
+.markdown-preview-sizer > :is(.el-table, div:has(table.dataview, .bases-view)),
+.cm-content > :is(.cm-table-widget, .cm-embed-block:has(table.dataview, .bases-view)) {
+  --td-block: var(--td-table, 0px);
+}
+
+.markdown-preview-sizer > div:has(> :is(p, div) > .image-embed, > p > img),
+.cm-content > .image-embed {
+  --td-block: var(--td-img, 0px);
+}
+
+.markdown-preview-sizer > div:has(iframe),
+.cm-content > :is(.cm-embed-block, .cm-html-embed):has(iframe),
+.cm-content > .external-embed {
+  --td-block: var(--td-iframe, 0px);
+}
+
+.markdown-preview-sizer > div:has(> .block-language-chart, > .block-language-dataviewjs canvas, > .mermaid, > .block-language-mermaid),
+.cm-content > .cm-embed-block:has(> .block-language-chart, > .block-language-dataviewjs canvas, > .mermaid, > .block-language-mermaid) {
+  --td-block: var(--td-chart, 0px);
+}
+
+.markdown-preview-sizer > div:has(.block-language-leaflet, .bases-view[data-view-type="map"]),
+.cm-content > .cm-embed-block:has(.block-language-leaflet, .bases-view[data-view-type="map"]) {
+  --td-block: var(--td-map, 0px);
+}
+
+:is(.markdown-preview-sizer > div, .cm-content > :is(.cm-table-widget, .cm-embed-block, .cm-html-embed, .image-embed, .external-embed)):is(:has(table, img, iframe, canvas, svg, .bases-view), .external-embed) {
+  margin-inline: calc((100% - max(100%, min(var(--td-block, 0px), var(--td-edge-to-edge)))) / 2) !important;
+}
+
+.cm-content > .image-embed {
+  max-width: none;
+}
+
+:is(.table-wide, .table-max, .table-100) :is(.el-table, .cm-table-widget, .block-language-dataview) table,
+:is(.table-wide, .table-max, .table-100) .cm-table-widget .table-wrapper {
+  width: 100%;
+}
+
+.table-default-width:is(.markdown-source-view, .markdown-preview-view) :is(.el-table, .cm-table-widget, .block-language-dataview) table {
+  width: auto;
+}
+
+:is(.img-wide, .img-max, .img-100, .full-width-media) :is(p, div, .cm-content) > .image-embed:not(.image-embed ~ .image-embed, :has(~ .image-embed)) img:not([width], .emoji, .link-favicon),
+:is(.img-wide, .img-max, .img-100, .full-width-media) .markdown-rendered p > img:not([width], .emoji, .link-favicon) {
+  width: 100%;
+}
+
+.full-width-media :is(.markdown-source-view, .markdown-preview-view) :is(video, audio, iframe, .external-embed) {
+  width: 100%;
+}
+
+:is(.iframe-wide, .iframe-max, .iframe-100) :is(.markdown-source-view, .markdown-preview-view) iframe,
+:is(.iframe-wide, .iframe-max, .iframe-100):is(.markdown-source-view, .markdown-preview-view) iframe {
+  width: 100%;
+}
+
+/* A table that does not fit: it scrolls in the width of the text, or takes the room beside it. */
+
+.maximize-tables-auto.maximize-tables-auto :is(.markdown-preview-sizer, .cm-content) > :is(.el-table, .cm-table-widget) {
+  margin-inline-end: calc((100% - max(100%, var(--td-edge-to-edge))) / 2) !important;
+}
+
+.maximize-tables.maximize-tables :is(.markdown-preview-sizer, .cm-content) > :is(.el-table, .cm-table-widget) {
+  margin-inline: calc((100% - max(100%, var(--td-edge-to-edge))) / 2) !important;
+}
+
+.maximize-tables :is(.el-table, .cm-table-widget) table {
+  min-width: min(100%, var(--file-line-width));
+  margin-inline: auto;
+}
+
+.maximize-tables .cm-table-widget .table-wrapper {
+  min-width: min(100%, var(--file-line-width));
+  margin-inline: auto;
+}
+
+/* Lines of a table */
+
+body {
+  --td-rows: 1px;
+  --td-head: 1px;
+  --td-cols: 0px;
+  --td-edge: 0px;
+}
+
+.td-tables-grid,
+.table-lines {
+  --td-rows: 1px;
+  --td-head: 1px;
+  --td-cols: 1px;
+  --td-edge: 1px;
+}
+
+.td-tables-stripes,
+.td-tables-bare,
+.row-lines-off {
+  --td-rows: 0px;
+  --td-head: 0px;
+  --bases-table-row-border-width: 0px;
+}
+
+.row-lines {
+  --td-rows: 1px;
+  --td-head: 1px;
+}
+
+.col-lines {
+  --td-cols: 1px;
+  --bases-table-column-border-width: 1px;
+}
+
+.td-tables-stripes,
+.row-alt {
+  --table-row-alt-background: var(--td-color-bg-hover);
+  --table-row-alt-background-hover: var(--td-color-bg-hover);
+}
+
+.col-alt {
+  --table-column-alt-background: var(--td-color-bg-hover);
+}
+
+.row-hover,
+.theme-light.row-hover,
+.theme-dark.row-hover {
+  --td-row-hover: var(--table-row-background-hover, var(--td-color-bg-hover));
+}
+
+.row-hover .markdown-rendered table:not(.calendar) tbody > tr:hover > td,
+.row-hover.markdown-rendered table:not(.calendar) tbody > tr:hover > td {
+  background-color: var(--td-row-hover);
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) > :is(thead, tbody) > tr > :is(td, th) {
+  border: 0 solid var(--table-border-color);
+  border-inline-end-width: var(--td-cols);
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) > tbody > tr > td {
+  border-block-end-width: var(--td-rows);
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) > thead > tr > th {
+  border-block: var(--td-edge) solid var(--table-border-color);
+  border-block-end-width: var(--td-head);
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) > tbody > tr:last-child > td {
+  border-block-end-width: var(--td-edge);
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) > :is(thead, tbody) > tr > :first-child {
+  border-inline-start-width: var(--td-edge);
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) > :is(thead, tbody) > tr > :last-child {
+  border-inline-end-width: var(--td-edge);
+}
+
+/* The text in a table */
+
+.table-small { --table-text-size: 81.25%; --bases-table-font-size: 81.25%; }
+.table-tiny { --table-text-size: 75%; --bases-table-font-size: 75%; }
+.table-small, .table-tiny { --table-header-size: calc(var(--table-text-size) * var(--td-head-size)); }
+
+.tabular,
+.table-tabular table:not(.calendar) {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-center :is(.el-table, .cm-table-widget, .block-language-dataview) :is(table, .table-wrapper) {
+  margin-inline: auto;
+}
+
+.table-nowrap,
+.table-nowrap-first table tr > :first-child {
+  --table-white-space: nowrap;
+}
+
+.table-wrap,
+.table-nowrap .table-wrap {
+  --table-white-space: normal;
+}
+
+.table-numbers table:not(.calendar) {
+  counter-reset: td-row;
+}
+
+.table-numbers table:not(.calendar) > tbody > tr {
+  counter-increment: td-row;
+}
+
+.table-numbers table:not(.calendar, .table-editor) > tbody > tr > td:first-child::before,
+.table-numbers table.table-editor > tbody > tr > td:first-child .table-cell-wrapper::before {
+  content: counter(td-row);
+  display: inline-block;
+  min-width: 1.6em;
+  margin-inline-start: -2.2em;
+  padding-inline-end: 0.6em;
+  color: var(--td-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Room for the numbers: a second line starts below the first and not below the number, and so does the name of the column. */
+.table-numbers table:not(.calendar, .table-editor) > tbody > tr > td:first-child,
+.table-numbers table.table-editor > tbody > tr > td:first-child .table-cell-wrapper {
+  padding-inline-start: calc(var(--size-4-2) + 2.2em);
+}
+
+.table-numbers table:not(.calendar, .table-editor) > thead > tr > th:first-child,
+.table-numbers table.table-editor > thead > tr > th:first-child .table-cell-wrapper {
+  padding-inline-start: calc(var(--size-4-2) + 2.2em / var(--td-head-size));
+}
+
+.table-numbers .cards table.dataview.dataview > tbody > tr > td::before,
+.table-numbers.cards table.dataview.dataview > tbody > tr > td::before {
+  margin-inline-start: 0;
+}
+
+/* Tables of Dataview */
+
+.markdown-rendered table.dataview {
+  margin-block: 0;
+}
+
+.markdown-rendered .table-view-table > thead > tr > th {
+  color: var(--table-header-color);
+  font-size: var(--table-header-size);
+  font-weight: var(--table-header-weight);
+}
+
+:is(.markdown-source-view.mod-cm6, .markdown-preview-view):not(.cards) .table-view-table > tbody > tr > td {
+  max-width: var(--max-col-width, 18em);
+}
+
+.trim-cols :is(.markdown-source-view.mod-cm6, .markdown-preview-view):not(.cards) .table-view-table > tbody > tr > td,
+.trim-cols:is(.markdown-source-view.mod-cm6, .markdown-preview-view):not(.cards) .table-view-table > tbody > tr > td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+table.dataview ul.dataview-ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown-rendered table.dataview ul.dataview-ul > li {
+  margin-inline-start: 0;
+  padding-block: 0;
+}
+
+.markdown-rendered table.dataview ul.dataview-ul > li > .list-bullet {
+  display: none;
+}
+
+.block-language-dataview:has(table.dataview) {
+  margin-block: 12px;
+}
+
+.dataview-inline-lists :is(.dataview-ul, .dataview-ol) > li {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.dataview-inline-lists :is(.dataview-ul, .dataview-ol) > li > :is(.list-bullet, .collapse-indicator) {
+  display: none;
+}
+
+.dataview-inline-lists :is(.dataview-ul, .dataview-ol) > li:not(:last-child)::after {
+  content: ", ";
+}
+
+/* Cards: `cards` for a table of Dataview, `list-cards` for a list. */
+
+body {
+  --td-card-grid: repeat(auto-fit, minmax(var(--cards-min-width, 180px), var(--cards-max-width, 1fr)));
+}
+
+@container (max-width: 480px) {
+  .cards,
+  .list-cards {
+    --td-card-grid: repeat(auto-fit, minmax(var(--cards-mobile-width, 120px), var(--cards-max-width, 1fr)));
+  }
+}
+
+.cards-cols-1 { --td-card-grid: repeat(1, minmax(0, 1fr)); }
+.cards-cols-2 { --td-card-grid: repeat(2, minmax(0, 1fr)); }
+
+@container (min-width: 480px) {
+  .cards-cols-3 { --td-card-grid: repeat(3, minmax(0, 1fr)); }
+  .cards-cols-4 { --td-card-grid: repeat(4, minmax(0, 1fr)); }
+  .cards-cols-5 { --td-card-grid: repeat(5, minmax(0, 1fr)); }
+  .cards-cols-6 { --td-card-grid: repeat(6, minmax(0, 1fr)); }
+  .cards-cols-7 { --td-card-grid: repeat(7, minmax(0, 1fr)); }
+  .cards-cols-8 { --td-card-grid: repeat(8, minmax(0, 1fr)); }
+}
+
+.cards-cover { --td-card-fit: cover; }
+.cards-16-9 { --td-card-ratio: 16 / 9; }
+.cards-1-1 { --td-card-ratio: 1 / 1; }
+.cards-2-1 { --td-card-ratio: 2 / 1; }
+.cards-2-3 { --td-card-ratio: 2 / 3; }
+
+.cards table.dataview {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.cards table.dataview > tbody {
+  display: grid;
+  grid-template-columns: var(--td-card-grid);
+  gap: 12px;
+  clear: both;
+  padding-block: 8px;
+}
+
+.cards table.dataview > tbody > tr,
+.list-cards.markdown-preview-view div > ul > li {
+  overflow: hidden;
+  max-width: var(--cards-max-width, none);
+  border: var(--cards-border-width, 1px) solid var(--td-color-border-popover);
+  border-radius: 12px;
+  background-color: var(--cards-background, transparent);
+}
+
+.cards table.dataview > tbody > tr {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding: calc(var(--cards-padding, 1.2em) / 1.6) calc(var(--cards-padding, 1.2em) / 1.2);
+}
+
+@media (hover: hover) {
+  .cards table.dataview > tbody > tr:hover,
+  .list-cards.markdown-preview-view div > ul > li:hover {
+    border-color: var(--td-color-border-strong);
+    background-color: var(--cards-background-hover, var(--cards-background, transparent)) !important;
+  }
+}
+
+.cards table.dataview {
+  --td-rows: 0px;
+  --td-head: 0px;
+  --td-cols: 0px;
+  --td-edge: 0px;
+}
+
+.cards table.dataview.dataview > tbody > tr > td {
+  width: auto;
+  max-width: none;
+  padding: 3px 0;
+  color: var(--td-color-text-muted);
+  font-size: 0.875em;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* The name: what comes first, or first after a cover. */
+.cards table.dataview.dataview > tbody > tr > td:first-child,
+.cards table.dataview.dataview > tbody > tr > td:first-child:has(img) + td {
+  --link-weight: 700;
+  color: var(--td-color-text-primary);
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.cards table.dataview > tbody > tr > td a {
+  text-decoration: none;
+}
+
+.cards table.dataview > tbody > tr > td:empty {
+  display: none;
+}
+
+/* A picture goes to the edges of its card. */
+.cards table.dataview.dataview > tbody > tr > td:has(> img, > :is(span, p) > img, > .image-embed, > :is(span, p) > .image-embed) {
+  margin-inline: calc(var(--cards-padding, 1.2em) / -1.2);
+  font-size: 1em;
+}
+
+.cards table.dataview.dataview > tbody > tr > td:first-child:has(img) {
+  margin-top: calc(var(--cards-padding, 1.2em) / -1.6);
+  padding-block: 0 6px;
+}
+
+.cards table.dataview > tbody > tr > td img,
+.list-cards.markdown-preview-view div > ul > li .image-embed img {
+  width: 100%;
+  max-height: var(--cards-image-height, 400px);
+  border-radius: 0;
+  object-fit: var(--td-card-fit, contain);
+  aspect-ratio: var(--td-card-ratio, auto);
+  background-color: var(--td-color-bg-hover);
+  vertical-align: bottom;
+}
+
+.cards table.dataview > tbody > tr > td > button {
+  width: 100%;
+  margin-block: 4px;
+}
+
+.cards table.dataview > tbody > tr > td > ul {
+  width: 100%;
+}
+
+.cards-align-bottom.cards table.dataview > tbody > tr > td:last-child,
+.cards-align-bottom .cards table.dataview > tbody > tr > td:last-child {
+  margin-top: auto;
+}
+
+/* The heads of the columns are a menu: with the Sortable plugin they sort the cards. */
+.cards table.dataview > thead {
+  position: relative;
+  z-index: 2;
+  display: block;
+  float: inline-end;
+  width: 200px;
+  height: 28px;
+}
+
+.cards table.dataview > thead::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 6px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--td-color-text-secondary);
+  mask: icon(linear/sort-vertical) center / contain no-repeat;
+}
+
+.cards table.dataview > thead > tr {
+  position: absolute;
+  inset-block-start: 28px;
+  inset-inline-end: 0;
+  display: none;
+  width: 100%;
+  padding: 6px 0;
+  border: 1px solid var(--td-color-border-popover);
+  border-radius: 16px;
+  background-color: var(--td-color-bg-popover);
+}
+
+.cards table.dataview > thead:is(:hover, :focus-within) > tr {
+  display: block;
+}
+
+.cards table.dataview.dataview > thead > tr > th {
+  display: block;
+  width: 100%;
+  padding: 6px 14px;
+  border-width: 0;
+  color: var(--td-color-text-primary);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  text-align: start;
+}
+
+.cards table.dataview > thead > tr > th:hover {
+  background-color: var(--td-color-bg-hover);
+}
+
+.list-cards.markdown-preview-view div > ul {
+  display: grid;
+  grid-template-columns: var(--td-card-grid);
+  gap: 12px;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.list-cards.markdown-preview-view div > ul > li {
+  margin: 0;
+  padding: calc(var(--cards-padding, 1.2em) / 1.6) calc(var(--cards-padding, 1.2em) / 1.2);
+}
+
+.list-cards.markdown-preview-view div > ul > li > .image-embed {
+  display: block;
+  margin: calc(var(--cards-padding, 1.2em) / -1.6) calc(var(--cards-padding, 1.2em) / -1.2) 8px;
+}
+
+.list-cards.markdown-preview-view div > ul > li > ul {
+  display: block;
+  padding-inline-start: 0;
+  color: var(--td-color-text-muted);
+  font-size: 0.875em;
+}
+
+.list-cards.markdown-preview-view div > ul > li > ul > li:not(.task-list-item) {
+  margin-inline-start: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent !important;
+}
+
+.list-cards.markdown-preview-view :is(.list-bullet, .list-collapse-indicator),
+.list-cards.markdown-preview-view.show-indentation-guide li > ul::before {
+  display: none;
+}
+
+.list-cards.markdown-preview-view div > ul > li > a {
+  color: var(--td-color-text-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Pictures in one row */
+
+.img-grid-ratio {
+  --image-grid-fit: contain;
+}
+
+.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) > br {
+  display: none;
+}
+
+.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) > .image-embed {
+  display: grid;
+  line-height: 0;
+}
+
+.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) :is(.image-embed img, .image-embed .image-wrapper),
+.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) > img {
+  width: 100%;
+  height: 100%;
+}
+
+.img-grid .markdown-preview-section :is(p, div):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) img {
+  background-color: var(--image-grid-background, transparent);
+  object-fit: var(--image-grid-fit, cover);
+}
+
+/* One picture: what is said at the end of its link, as in ![[cat.png#circle]]. */
+
+:is(.markdown-source-view, .markdown-preview-view) :is(img, .image-embed)[src$="#round"]:is(img, :not(img)),
+:is(.markdown-source-view, .markdown-preview-view) .image-embed:is([src$="#round"], [src$="#circle"]) img,
+:is(.markdown-source-view, .markdown-preview-view) img[src$="#circle"] {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+:is(.markdown-source-view, .markdown-preview-view) :is(img[src$="#outline"], .image-embed[src$="#outline"] img) {
+  border: 1px solid var(--td-color-border-popover);
+}
+
+:is(.markdown-source-view, .markdown-preview-view) :is(img[src$="#interface"], .image-embed[src$="#interface"] img) {
+  margin-block: 10px 16px;
+  border: 1px solid var(--td-color-border-popover);
+  border-radius: 12px;
+  box-shadow: var(--td-shadow);
+}
+
+.theme-light :is(img[src$="#blend"], .image-embed[src$="#blend"] img, .img-blend),
+.theme-light.image-blend-light :is(.markdown-source-view, .markdown-preview-view) img:not(.emoji) {
+  mix-blend-mode: multiply;
+}
+
+.theme-dark :is(img[src$="#blend"], .image-embed[src$="#blend"] img, .img-blend) {
+  mix-blend-mode: screen;
+}
+
+.theme-dark :is(img[src$="#invert"], .image-embed[src$="#invert"] img) {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+.theme-light :is(img[src$="#invertW"], .image-embed[src$="#invertW"] img) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.theme-dark :is(.markdown-source-view, .markdown-preview-view) img:not(.emoji, :hover) {
+  opacity: var(--image-muted, 1);
+}
+
+/* PDF */
+
+body:not(.pdf-shadows-on) :is(.pdfViewer, .pdf-viewer) .page {
+  border: 0;
+  box-shadow: none;
+}
+
+body:not(.pdf-shadows-on) .pdf-sidebar-container .thumbnail {
+  box-shadow: none;
+}
+
+.pdf-seamless-on {
+  --pdf-shadow: none;
+}
+
+.pdf-shadows-on {
+  --pdf-shadow: 0 0 0 1px var(--td-color-border-popover), var(--td-shadow);
+}
+
+.theme-dark .pdfViewer .canvasWrapper {
+  opacity: var(--pdf-dark-opacity, 1);
+}
+
+.theme-dark.pdf-invert-dark .pdfViewer .canvasWrapper {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+.theme-light.pdf-blend-light .pdfViewer .canvasWrapper {
+  mix-blend-mode: multiply;
+}
+
+/* Bases inside a note */
+
+:is(.block-language-base, .bases-embed) .bases-toolbar {
+  opacity: var(--td-bases-toolbar-opacity, 1);
+  transition: opacity 150ms var(--td-ease);
+}
+
+:is(.block-language-base, .bases-embed):is(:hover, :focus-within) .bases-toolbar {
+  opacity: 1;
+}
+
+.base-plain .bases-header {
+  display: none;
+}
+
+.bases-table-header-icon {
+  display: var(--bases-table-header-icon-display, none);
+}

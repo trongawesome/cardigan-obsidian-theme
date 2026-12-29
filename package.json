@@ -1,0 +1,26 @@
+{
+  "name": "cardigan-obsidian-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "plugin": "esbuild plugin/src/main.ts --bundle --format=cjs --external:obsidian --target=es2022 --log-level=warning --outfile=plugin/main.js",
+    "sync": "tsx scripts/sync.ts",
+    "test": "tsx --test plugin/test/*.test.ts",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@solar-icons/react": "2.8.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "esbuild": "^0.28.0",
+    "obsidian": "1.16.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
+  }
+}

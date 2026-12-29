@@ -1,0 +1,331 @@
+/* Plugins in detail: what Kanban, Git, Calendar and Dataview draw themselves. */
+
+/* Kanban: lanes on a tint, cards like the cards of the theme, and quiet buttons. */
+
+.kanban-plugin {
+  --interactive-accent: var(--td-color-brand-solid);
+
+}
+
+.kanban-plugin button {
+  height: auto;
+  box-shadow: none;
+  cursor: var(--cursor);
+}
+
+.kanban-plugin :is(.kanban-plugin__markdown-preview-view, .kanban-plugin__item-title p, .kanban-plugin__grow-wrap > textarea, .kanban-plugin__grow-wrap::after) {
+  font-family: var(--font-text);
+  font-size: var(--font-ui-medium);
+  line-height: 1.4;
+}
+
+.kanban-plugin .kanban-plugin__lane {
+  padding: 0;
+}
+
+.kanban-plugin .kanban-plugin__lane-header-wrapper {
+  border-bottom: 0;
+}
+
+.kanban-plugin :is(.kanban-plugin__lane-title p, .kanban-plugin__lane-header-wrapper textarea, .kanban-plugin__lane-input-wrapper textarea) {
+  background-color: transparent;
+  color: var(--td-color-text-primary);
+  font-weight: 700;
+}
+
+.kanban-plugin .kanban-plugin__lane-items {
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  background-color: transparent;
+}
+
+.kanban-plugin .kanban-plugin__item-content-wrapper {
+  box-shadow: none;
+}
+
+.kanban-plugin .kanban-plugin__item-title-wrapper {
+  align-items: center;
+  background-color: transparent;
+}
+
+.kanban-plugin .kanban-plugin__item.is-dragging,
+.kanban-plugin .kanban-plugin__lane.is-dragging {
+  box-shadow: var(--td-shadow), 0 0 0 2px var(--td-color-focus-ring);
+}
+
+.kanban-plugin.something-is-dragging {
+  cursor: grabbing;
+}
+
+.kanban-plugin .kanban-plugin__item-markdown ul {
+  margin: 0;
+}
+
+.kanban-plugin .kanban-plugin__checkbox-label {
+  color: var(--td-color-text-muted);
+}
+
+.kanban-plugin .kanban-plugin__item-postfix-button-wrapper {
+  align-self: flex-start;
+}
+
+.kanban-plugin :is(.kanban-plugin__lane-settings-button, .kanban-plugin__item-edit-button, .kanban-plugin__item-edit-archive-button, .kanban-plugin__item-prefix-button, .kanban-plugin__item-postfix-button, .kanban-plugin__item-settings-actions > button, .kanban-plugin__lane-action-wrapper > button) {
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--td-color-text-muted);
+}
+
+.kanban-plugin :is(.kanban-plugin__lane-settings-button, .kanban-plugin__item-edit-button, .kanban-plugin__item-edit-archive-button, .kanban-plugin__item-prefix-button, .kanban-plugin__item-postfix-button, .kanban-plugin__item-settings-actions > button, .kanban-plugin__lane-action-wrapper > button):is(:hover, .is-enabled) {
+  background-color: var(--td-color-bg-hover);
+  color: var(--td-color-text-primary);
+}
+
+.kanban-plugin :is(.kanban-plugin__icon > svg, .kanban-plugin__lane-settings-button svg) {
+  width: 18px;
+  height: 18px;
+}
+
+.kanban-plugin svg.cross {
+  width: 14px;
+  height: 14px;
+}
+
+.kanban-plugin :is(.kanban-plugin__item-form, .kanban-plugin__item-button-wrapper) {
+  padding: 6px;
+  border: 0;
+  background-color: transparent;
+}
+
+.kanban-plugin .kanban-plugin__item-button-wrapper > button {
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--td-color-text-muted);
+  font-weight: 500;
+}
+
+.kanban-plugin .kanban-plugin__item-button-wrapper > button:hover {
+  background-color: var(--td-color-bg-hover);
+  color: var(--td-color-text-primary);
+}
+
+.kanban-plugin .kanban-plugin__item-form .kanban-plugin__grow-wrap {
+  border-radius: 12px;
+  background-color: var(--td-color-bg-pane);
+}
+
+.kanban-plugin :is(.kanban-plugin__item-input-wrapper, .kanban-plugin__lane-input-wrapper) .kanban-plugin__grow-wrap > textarea::placeholder {
+  color: var(--td-color-text-secondary);
+}
+
+.kanban-plugin .kanban-plugin__lane-form-wrapper {
+  border: 1px solid var(--td-color-border-popover);
+  border-radius: 16px;
+}
+
+.kanban-plugin .kanban-plugin__lane-setting-wrapper > div:last-child {
+  margin: 0;
+  border: 0;
+}
+
+.kanban-plugin .kanban-plugin__lane-items > .kanban-plugin__placeholder:only-child {
+  height: 2em;
+  border: 1px dashed var(--td-color-border-strong);
+  border-radius: 12px;
+}
+
+/* Git */
+
+.git-view-body {
+  margin-top: 6px;
+}
+
+.git-view-body :is(main, .tree-item-self) {
+  background-color: transparent;
+}
+
+.git-view-body .staged {
+  margin-bottom: 12px;
+}
+
+.git-view-body .opener {
+  color: var(--td-color-sidebar-text);
+  font-size: var(--font-ui-smaller);
+  font-weight: 700;
+}
+
+.git-view-body .opener.open,
+.git-view-body .file-view main:hover {
+  color: var(--td-color-text-primary);
+}
+
+.git-view-body .file-view .tools {
+  opacity: 0;
+  transition: opacity 120ms var(--td-ease);
+}
+
+.git-view-body .file-view :is(main, .tree-item-self):is(:hover, :focus-within) .tools {
+  opacity: 1;
+}
+
+.git-view-body .file-view > main:not(.topLevel) {
+  margin-inline-start: 7px;
+}
+
+[data-type="git-view"] .search-input-container {
+  width: 100%;
+  margin-inline-start: 0;
+}
+
+/* Calendar: also in the middle of the window, where it is as wide as a note. */
+
+.mod-root #calendar-container {
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+}
+
+#calendar-container :is(.title, .month, .year) {
+  color: var(--td-color-text-primary);
+  font-size: var(--font-ui-medium);
+  font-weight: 700;
+}
+
+#calendar-container .year {
+  color: var(--td-color-accent-text);
+}
+
+#calendar-container :is(.reset-button, .week-num, .day, .arrow) {
+  cursor: var(--cursor);
+}
+
+#calendar-container .reset-button {
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--td-color-text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#calendar-container .arrow {
+  border-radius: 999px;
+}
+
+#calendar-container :is(.reset-button, .arrow, .week-num):hover {
+  background-color: var(--td-color-bg-hover);
+  color: var(--td-color-text-primary);
+}
+
+#calendar-container .week-num {
+  border-radius: 12px;
+}
+
+#calendar-container .day.adjacent-month {
+  color: var(--td-color-text-secondary);
+  opacity: 1;
+}
+
+#calendar-container .day.today {
+  font-weight: 700;
+}
+
+#calendar-container .day.active .dot {
+  fill: var(--td-color-brand-label);
+}
+
+/* Dataview: a field in a line of text */
+
+.dataview:is(.inline-field-key, .inline-field-value),
+.dataview .inline-field-standalone-value {
+  background-color: transparent;
+  color: var(--td-color-text-muted);
+  font-family: var(--font-text);
+  font-size: 0.9375em;
+}
+
+.dataview.inline-field-key,
+.dataview .inline-field-standalone-value {
+  padding: 0;
+}
+
+.dataview.inline-field-key {
+  font-weight: 500;
+}
+
+.dataview.inline-field-key::after {
+  content: ":";
+}
+
+.dataview.result-group {
+  padding-inline-start: 0;
+}
+
+/* Hider: without the buttons over the files there is no room for them either. */
+/* Without the row of tabs, the notes would touch the top of the window. The same space as at the other sides. */
+.hider-tabs:not(.is-mobile) .mod-root .workspace-tabs.mod-top {
+  padding-top: var(--td-gap);
+}
+
+.hider-tabs .workspace .mod-root .workspace-tabs.mod-stacked::after {
+  top: 0;
+}
+
+.hider-tabs .workspace .mod-root .workspace-tabs.mod-top.mod-stacked::after {
+  top: var(--td-gap);
+}
+
+/*
+ * Stacked notes with the left sidebar closed: the cards begin at the top all the same, below the buttons of the window.
+ * The title on the first edge begins under them, and so does the second one once it is pushed against the first.
+ */
+.hider-tabs.mod-macos.is-hidden-frameless:not(.is-fullscreen, .is-popout-window, .is-mobile) .workspace .mod-root .workspace-tabs.mod-top.mod-stacked.mod-top-left-space .workspace-tab-container > .workspace-tab-header:first-child .workspace-tab-header-inner {
+  padding-top: calc(var(--header-height) - var(--td-gap));
+}
+
+.hider-tabs.mod-macos.is-hidden-frameless:not(.is-fullscreen, .is-popout-window, .is-mobile) .workspace .mod-root .workspace-tabs.mod-top.mod-stacked.mod-top-left-space .workspace-tab-container > .workspace-tab-header:nth-child(3) {
+  container-type: scroll-state;
+}
+
+.hider-tabs.mod-macos.is-hidden-frameless:not(.is-fullscreen, .is-popout-window, .is-mobile) .workspace .mod-root .workspace-tabs.mod-top.mod-stacked.mod-top-left-space .workspace-tab-container > .workspace-tab-header:nth-child(3) .workspace-tab-header-inner {
+  transition: padding-top 120ms var(--td-ease);
+}
+
+@container scroll-state(stuck: left) {
+  .hider-tabs.mod-macos.is-hidden-frameless:not(.is-fullscreen, .is-popout-window, .is-mobile) .workspace .mod-root .workspace-tabs.mod-top.mod-stacked.mod-top-left-space .workspace-tab-container > .workspace-tab-header:nth-child(3) .workspace-tab-header-inner {
+    padding-top: calc(var(--header-height) - var(--td-gap));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hider-tabs.mod-macos.is-hidden-frameless:not(.is-fullscreen, .is-popout-window, .is-mobile) .workspace .mod-root .workspace-tabs.mod-top.mod-stacked.mod-top-left-space .workspace-tab-container > .workspace-tab-header:nth-child(3) .workspace-tab-header-inner {
+    transition: none;
+  }
+}
+
+.hider-tabs .mod-stacked.mod-top-left-space .view-header {
+  padding-inline-start: 8px;
+}
+
+/* The arrows of the first note begin after the buttons, which end 73px from the side. */
+.hider-tabs.mod-macos.is-hidden-frameless:not(.is-fullscreen, .is-popout-window, .is-mobile) .workspace .mod-root .workspace-tabs.mod-top.mod-stacked.mod-top-left-space .workspace-tab-container > .workspace-leaf:nth-child(2) .view-header {
+  padding-inline-start: max(8px, calc(82px - var(--td-gap) - var(--tab-stacked-header-width)));
+}
+
+.hider-tabs .mod-root .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle,
+.hider-tabs .mod-root.mod-vertical > * > .workspace-leaf-resize-handle {
+  top: var(--td-gap);
+}
+
+.hider-file-nav-header:not(.td-labeled-nav) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container {
+  padding-top: 8px;
+}
+
+/* What Dataview says when a query is wrong: a quiet box in place of a red one. */
+.dataview.dataview-error-box,
+.dataview-error {
+  border: 1px solid var(--td-color-border-popover);
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--td-color-text-muted);
+}

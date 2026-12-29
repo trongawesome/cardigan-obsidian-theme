@@ -1,0 +1,196 @@
+/* The colors of the app, by the names they have there, and those of the color schemes. Then what the options make of them. */
+
+/*! colors */
+
+/*! presets */
+
+/* An accent color from Obsidian's own Appearance settings, which is set on the body itself. */
+.theme-light[style*="--accent-h"]:where(:not([class*="td-color-"]), .td-color-auto),
+.theme-dark[style*="--accent-h"]:where(:not([class*="td-color-"]), .td-color-auto) {
+  --td-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --td-color-brand-icon: var(--td-accent);
+  --td-color-sidebar-icon: var(--td-accent);
+  --td-color-control-on: var(--td-accent);
+  --td-color-checkbox-fillDone: var(--td-accent);
+  --td-color-selection-bar: var(--td-accent);
+  --td-color-brand-line: var(--td-accent);
+  --td-color-brand-wash: var(--td-accent);
+  --td-color-focus-ring: var(--td-accent);
+  --td-color-brand-fill: color-mix(in srgb, var(--td-accent) 20%, transparent);
+  --td-color-brand-label: #f7f7ff;
+  /* Obsidian writes black here for a bright accent, but the fill has been made dark enough for a light label. */
+  --text-on-accent: var(--td-color-brand-label) !important;
+}
+
+.theme-light[style*="--accent-h"]:where(:not([class*="td-color-"]), .td-color-auto) {
+  --td-color-brand-solid: oklch(from var(--td-accent) min(l, 0.54) c h);
+  --td-color-accent-text: oklch(from var(--td-accent) min(l, 0.53) c h);
+  --td-color-sidebar-accent: oklch(from var(--td-accent) min(l, 0.48) c h);
+}
+
+.theme-dark[style*="--accent-h"]:where(:not([class*="td-color-"]), .td-color-auto) {
+  --td-color-brand-solid: oklch(from var(--td-accent) min(l, 0.54) c h);
+  --td-color-accent-text: oklch(from var(--td-accent) max(l, 0.7) c h);
+  --td-color-sidebar-accent: oklch(from var(--td-accent) max(l, 0.72) c h);
+}
+
+/*
+ * The four grounds go through three steps: their own color (from the app or a scheme), what the option for the background
+ * makes of it, and the tone that a person gives to all of them.
+ */
+
+.theme-light,
+.theme-dark,
+.theme-light.td-light-contrast :is(.mod-primary-split, .workspace-ribbon.mod-primary, .workspace-drawer.mod-primary) {
+  --td-ground: var(--td-color-bg-app);
+  --td-base-app: var(--td-own-app);
+  --td-base-pane: var(--td-own-pane);
+  --td-base-popover: var(--td-own-popover);
+  --td-base-footer: var(--td-own-footer);
+  --td-color-bg-app: color-mix(in oklab, var(--td-base-app), var(--td-tone, var(--td-base-app)) 14%);
+  --td-color-bg-pane: color-mix(in oklab, var(--td-base-pane), var(--td-tone, var(--td-base-pane)) 8%);
+  --td-color-bg-popover: color-mix(in oklab, var(--td-base-popover), var(--td-tone, var(--td-base-popover)) 10%);
+  --td-color-bg-footer: color-mix(in oklab, var(--td-base-footer), var(--td-tone, var(--td-base-footer)) 10%);
+}
+
+.theme-light.td-light-low {
+  --td-base-app: color-mix(in oklab, var(--td-own-app) 45%, var(--td-own-pane));
+  --td-base-popover: color-mix(in oklab, var(--td-own-app) 45%, var(--td-own-pane));
+}
+
+.theme-light.td-light-high {
+  --td-base-app: color-mix(in oklab, var(--td-own-app), var(--td-color-text-primary) 11%);
+  --td-base-pane: color-mix(in oklab, var(--td-own-pane), #ffffff 70%);
+  --td-color-sidebar-text: var(--td-color-text-mutedStrong);
+}
+
+.theme-light.td-light-white {
+  --td-base-app: #ffffff;
+  --td-base-pane: #ffffff;
+  --td-base-popover: #ffffff;
+  --td-base-footer: #ffffff;
+}
+
+.theme-dark.td-dark-low {
+  --td-base-app: color-mix(in oklab, var(--td-own-app) 45%, var(--td-own-pane));
+}
+
+.theme-dark.td-dark-neutral:where(:not([class*="td-dark-scheme-"]), .td-dark-scheme-own) {
+  --td-base-app: #191919;
+  --td-base-pane: #242424;
+  --td-base-popover: #191919;
+  --td-base-footer: #222222;
+  --td-color-bg-hover: #ffffff0b;
+  --td-color-bg-selected: #ffffff14;
+  --td-color-border-popover: #333333;
+  --td-color-border-strong: #555555;
+  --td-color-text-secondary: #999999;
+}
+
+.theme-dark.td-dark-black {
+  --td-base-app: #000000;
+  --td-base-pane: #000000;
+  --td-base-popover: #0e0e14;
+  --td-base-footer: #000000;
+  --td-color-border-popover: #2a293b;
+}
+
+.theme-light.td-colorful-frame {
+  --td-base-app: color-mix(in oklch, var(--td-color-brand-icon) 14%, var(--td-own-app));
+}
+
+.theme-dark.td-colorful-frame {
+  --td-base-app: color-mix(in oklch, var(--td-color-brand-icon) 16%, var(--td-own-app));
+}
+
+/* The full color is behind everything, and what lies on it is in the color of a label. */
+.theme-light,
+.theme-dark {
+  --td-full: var(--td-color-brand-solid);
+  --td-on-full: var(--td-color-brand-label);
+  --td-ground: var(--td-color-bg-app);
+}
+
+.theme-light.td-colorful-frame.td-frame-solid,
+.theme-dark.td-colorful-frame.td-frame-solid {
+  --td-ground: var(--td-full);
+}
+
+.td-colorful-frame.td-frame-solid :is(.mod-primary-split, .workspace-ribbon.mod-primary, .workspace-drawer.mod-primary, .titlebar, .workspace-tab-header-container) {
+  --td-color-bg-app: var(--td-full);
+  --td-color-bg-pane: var(--td-full);
+  --td-color-bg-hover: color-mix(in srgb, var(--td-on-full) 14%, transparent);
+  --td-color-bg-selected: color-mix(in srgb, var(--td-on-full) 24%, transparent);
+  --td-color-text-primary: var(--td-on-full);
+  --td-color-text-secondary: var(--td-on-full);
+  --td-color-text-muted: var(--td-on-full);
+  --td-color-text-mutedStrong: var(--td-on-full);
+  --td-color-text-placeholder: var(--td-on-full);
+  --td-color-sidebar-text: var(--td-on-full);
+  --td-color-sidebar-textStrong: var(--td-on-full);
+  --td-color-sidebar-icon: var(--td-on-full);
+  --td-color-sidebar-accent: var(--td-on-full);
+  --td-color-accent-text: var(--td-on-full);
+  --td-color-brand-icon: var(--td-on-full);
+  --td-color-brand-solid: var(--td-on-full);
+  --td-color-brand-label: var(--td-full);
+  --td-color-border-subtle: color-mix(in srgb, var(--td-on-full) 30%, transparent);
+  --td-color-border-popover: color-mix(in srgb, var(--td-on-full) 30%, transparent);
+  --td-color-border-strong: color-mix(in srgb, var(--td-on-full) 45%, transparent);
+  --td-color-guide-line: color-mix(in srgb, var(--td-on-full) 30%, transparent);
+}
+
+/* Paper with two colors: what is chosen is turned around, and everything has a line. */
+.theme-light.td-light-scheme-eink,
+.theme-dark.td-dark-scheme-eink {
+  --td-color-bg-hover: transparent;
+  --td-color-bg-selected: transparent;
+  --td-color-bg-highlight: transparent;
+  --td-frame-line: 1.5px solid var(--td-color-text-primary);
+  --td-active: var(--td-color-text-primary);
+  --td-active-text: var(--td-own-pane);
+  --icon-color-active: var(--td-color-text-primary);
+}
+
+:is(.theme-light.td-light-scheme-eink, .theme-dark.td-dark-scheme-eink) :is(mark, .cm-highlight) {
+  text-decoration: underline 2px;
+}
+
+:is(.theme-light.td-light-scheme-eink, .theme-dark.td-dark-scheme-eink) :is(.is-active, .is-selected, .workspace-tab-header.is-active) {
+  --td-color-sidebar-icon: var(--td-own-pane);
+  --td-icon-on: var(--td-own-pane);
+  --td-color-text-secondary: var(--td-own-pane);
+  --icon-color: var(--td-own-pane);
+}
+
+/* The edge of a stacked note stays as it is when the note is open. */
+:is(.theme-light.td-light-scheme-eink, .theme-dark.td-dark-scheme-eink) .mod-root .mod-stacked .workspace-tab-header.is-active {
+  --td-color-sidebar-icon: var(--td-color-text-primary);
+  --td-color-text-secondary: var(--td-color-text-primary);
+  --td-icon-on: var(--td-color-text-primary);
+  --icon-color: var(--td-color-text-primary);
+}
+
+:is(.theme-light.td-light-scheme-eink, .theme-dark.td-dark-scheme-eink) :is(.nav-file-title, .nav-folder-title, .tree-item-self, .menu-item, .suggestion-item, .clickable-icon, .workspace-tab-header-inner):hover {
+  box-shadow: inset 0 0 0 1.5px var(--td-color-text-primary);
+}
+
+:is(.theme-light.td-light-scheme-eink, .theme-dark.td-dark-scheme-eink) :is(.menu-item.selected, .suggestion-item.is-selected) {
+  background-color: var(--td-color-text-primary);
+  color: var(--td-own-pane);
+}
+
+@media (prefers-contrast: more) {
+  /*! contrast */
+}
+
+/* A warning and a success are words, not marks: their colors go as far from the ground as words need. */
+.theme-light {
+  --text-warning: oklch(from var(--color-orange) min(l, 0.5) c h);
+  --text-success: oklch(from var(--color-green) min(l, 0.5) c h);
+}
+
+.theme-dark {
+  --text-warning: oklch(from var(--color-orange) max(l, 0.74) c h);
+  --text-success: oklch(from var(--color-green) max(l, 0.74) c h);
+}

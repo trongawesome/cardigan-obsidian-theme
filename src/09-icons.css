@@ -1,0 +1,45 @@
+/*
+ * Icons
+ *
+ * Obsidian draws the same icons in every theme. A Solar icon takes the place of those that have a good match, see
+ * scripts/icons.ts: as a mask over the box that is there, in the color of the text. So color, size, opacity and turning
+ * stay with Obsidian and with the options. Not where an icon is a large drawing with a line or a filling of its own.
+ */
+@media (forced-colors: none) {
+  body:not(.td-icons-obsidian) svg.svg-icon:is(@@icons@@):not(.canvas-card-menu *, .help-options-container *, .mod-loading-icon *) {
+    background-color: currentColor;
+    -webkit-mask: var(--td-glyph) center / var(--td-glyph-size, contain) no-repeat;
+    mask: var(--td-glyph) center / var(--td-glyph-size, contain) no-repeat;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    fill: none;
+    stroke: none;
+  }
+
+  body:not(.td-icons-obsidian) .sidebar-toggle-button:not(.mod-loading-icon *) svg.sidebar-toggle-button-icon {
+    background-color: currentColor;
+    -webkit-mask: var(--td-glyph) center / var(--td-glyph-size, contain) no-repeat;
+    mask: var(--td-glyph) center / var(--td-glyph-size, contain) no-repeat;
+  }
+
+  body:not(.td-icons-obsidian) .sidebar-toggle-button:not(.mod-loading-icon *) svg.sidebar-toggle-button-icon > * {
+    display: none;
+  }
+}
+
+/*! glyphs */
+
+/* The cross of the set reaches further than Obsidian's, which is much beside a name in a tab or a pill. */
+svg.lucide-x {
+  --td-glyph-size: 87%;
+}
+
+/* Solid where it is switched on, as a star is in the app. */
+.clickable-icon.mod-filled svg.lucide-bookmark {
+  --td-glyph: icon(bold/bookmark);
+}
+
+/* Obsidian mirrors the one on the right. */
+svg.sidebar-toggle-button-icon {
+  --td-glyph: icon(linear/panel-left);
+}

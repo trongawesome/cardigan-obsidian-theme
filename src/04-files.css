@@ -1,0 +1,235 @@
+/* The list of files, and the other trees: bookmarks, outline, tags, links, search. */
+
+.workspace-leaf-content[data-type="file-explorer"] .nav-files-container {
+  padding: 4px 12px 24px;
+}
+
+.nav-header {
+  padding: 4px 12px;
+}
+
+.nav-buttons-container {
+  gap: 2px;
+}
+
+.nav-buttons-container .clickable-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.tree-item-self {
+  align-items: center;
+  font-weight: 400;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  min-height: var(--td-nav-row);
+  padding-block: calc((var(--td-nav-row) - 1.3em) / 2);
+  padding-inline-end: 8px;
+}
+
+.nav-file-title .nav-file-title-content,
+.nav-folder-title .nav-folder-title-content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-wrap-names .nav-file-title .nav-file-title-content,
+.td-wrap-names .nav-folder-title .nav-folder-title-content {
+  white-space: pre-wrap;
+}
+
+.nav-file-title .nav-file-title-content[contenteditable="true"],
+.nav-folder-title .nav-folder-title-content[contenteditable="true"] {
+  text-overflow: clip;
+}
+
+/*
+ * Icons, for those who want them: one before each name, where the arrow of a folder is. The arrow takes its place under the pointer.
+ * Obsidian moves each level by 17 px, in the style of the row itself. The rest of the app's 24 px is added here.
+ */
+:is(.td-file-icons-gray, .td-file-icons-color) .nav-file-title::before,
+:is(.td-file-icons-gray, .td-file-icons-color) .nav-folder-title::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline: calc(-16px + var(--td-level, 0) * 7px) 8px;
+  background-color: var(--td-color-sidebar-text);
+  -webkit-mask: var(--td-icon, var(--td-icon-file)) center / contain no-repeat;
+  mask: var(--td-icon, var(--td-icon-file)) center / contain no-repeat;
+}
+
+.nav-folder-children { --td-level: 1; }
+.nav-folder-children .nav-folder-children { --td-level: 2; }
+.nav-folder-children .nav-folder-children .nav-folder-children { --td-level: 3; }
+.nav-folder-children .nav-folder-children .nav-folder-children .nav-folder-children { --td-level: 4; }
+
+.nav-folder > .nav-folder-title {
+  --td-icon: var(--td-icon-folder-open);
+}
+
+.nav-folder.is-collapsed > .nav-folder-title {
+  --td-icon: var(--td-icon-folder);
+}
+
+.nav-file-title:is([data-path$=".png" i], [data-path$=".jpg" i], [data-path$=".jpeg" i], [data-path$=".gif" i], [data-path$=".svg" i], [data-path$=".webp" i], [data-path$=".avif" i], [data-path$=".bmp" i]) {
+  --td-icon: var(--td-icon-image);
+}
+
+.nav-file-title[data-path$=".canvas" i] {
+  --td-icon: var(--td-icon-canvas);
+}
+
+.nav-file-title[data-path$=".base" i] {
+  --td-icon: var(--td-icon-base);
+}
+
+.nav-file-title[data-path$=".pdf" i] {
+  --td-icon: var(--td-icon-pdf);
+}
+
+.nav-file-title:is([data-path$=".mp3" i], [data-path$=".wav" i], [data-path$=".m4a" i], [data-path$=".ogg" i], [data-path$=".flac" i], [data-path$=".3gp" i]) {
+  --td-icon: var(--td-icon-audio);
+}
+
+.nav-file-title:is([data-path$=".mp4" i], [data-path$=".webm" i], [data-path$=".mov" i], [data-path$=".mkv" i], [data-path$=".ogv" i]) {
+  --td-icon: var(--td-icon-video);
+}
+
+.nav-file-title.is-unsupported {
+  --td-icon: var(--td-icon-other);
+}
+
+:is(.td-file-icons-gray, .td-file-icons-color) .nav-folder-title .collapse-icon {
+  width: 18px;
+  margin-inline-start: calc(-16px + var(--td-level, 0) * 7px);
+  opacity: 0;
+}
+
+.td-file-icons-color .nav-file-title::before {
+  background-color: var(--td-color-sidebar-icon);
+}
+
+@media (hover: hover) {
+  :is(.td-file-icons-gray, .td-file-icons-color) .nav-folder-title:hover::before {
+    opacity: 0;
+  }
+
+  :is(.td-file-icons-gray, .td-file-icons-color) .nav-folder-title:hover .collapse-icon {
+    opacity: 1;
+  }
+}
+
+.td-colorful-active :is(.nav-file-title, .nav-folder-title).is-active::before {
+  background-color: var(--td-active-text);
+}
+
+.td-colorful-active .workspace-leaf-content .tree-item-self.is-active :is(.tree-item-icon, .collapse-icon) {
+  color: var(--td-active-text);
+}
+
+.td-colorful-active .tree-item-self.is-active .nav-file-tag {
+  color: inherit;
+}
+
+.nav-file-tag {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline-start: 8px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.td-file-guides {
+  --nav-indentation-guide-color: var(--td-color-guide-line);
+}
+
+.tree-item-self .tree-item-icon {
+  color: var(--td-color-text-secondary);
+}
+
+.tree-item-self.is-being-dragged-over {
+  background: color-mix(in srgb, var(--td-color-brand-wash) 16%, transparent);
+  color: var(--td-color-text-primary);
+}
+
+.tree-item-self.is-selected {
+  background-color: color-mix(in srgb, var(--td-color-brand-wash) 16%, transparent);
+}
+
+/* A number beside a row, on a pill. */
+.tree-item-flair {
+  min-width: 18px;
+  height: 18px;
+  margin-block: -1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--td-tint);
+  color: var(--td-color-text-mutedStrong);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tree-item-flair:empty {
+  display: none;
+}
+
+/* The trees that Obsidian has no classes for the rows of. */
+.workspace-leaf-content:is([data-type="bookmarks"], [data-type="outline"], [data-type="tag"], [data-type="all-properties"], [data-type="file-properties"]) .tree-item-self {
+  min-height: var(--td-nav-row);
+  padding-block: calc((var(--td-nav-row) - 1.3em) / 2);
+}
+
+.workspace-leaf-content[data-type="bookmarks"] .tree-item-self .tree-item-icon:not(.collapse-icon) {
+  display: none;
+}
+
+:is(.td-file-icons-gray, .td-file-icons-color) .workspace-leaf-content[data-type="bookmarks"] .tree-item-self .tree-item-icon:not(.collapse-icon) {
+  display: flex;
+}
+
+.td-file-icons-color .workspace-leaf-content[data-type="bookmarks"] .tree-item-self .tree-item-icon:not(.collapse-icon) {
+  color: var(--td-color-sidebar-icon);
+}
+
+/* Search and links */
+
+.search-input-container::before {
+  background-color: var(--td-color-text-secondary);
+}
+
+.search-result-container,
+.backlink-pane,
+.outgoing-link-pane {
+  --nav-item-color: var(--td-color-text-primary);
+}
+
+.search-result-file-title {
+  font-weight: 500;
+}
+
+.search-result-file-matches {
+  box-shadow: none;
+  border: 0;
+  background-color: var(--td-color-bg-hover);
+  border-radius: 12px;
+}
+
+.search-result-file-match,
+.search-result-file-matches .search-result-file-match {
+  border-color: var(--td-color-border-subtle);
+}
+
+.search-result-file-matched-text {
+  background-color: var(--td-color-bg-highlight);
+  color: var(--td-color-text-primary);
+  border-radius: 4px;
+}

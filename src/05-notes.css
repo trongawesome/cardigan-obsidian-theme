@@ -1,0 +1,659 @@
+/* What is written: the same in the editor and in reading view. */
+
+.inline-title,
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  text-wrap: balance;
+}
+
+.inline-title:not([data-level]) {
+  letter-spacing: 0.0155em;
+}
+
+/* A note begins close under its toolbar. */
+body:not(.is-phone) .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+body:not(.is-phone) .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view {
+  padding-top: 8px;
+}
+
+/* A heading keeps a space above itself, but not on the first line of a note that shows no title over it. */
+body:not(.show-inline-title) .markdown-source-view.mod-cm6:not(.show-inline-title) .cm-content > .cm-line.HyperMD-header:first-child {
+  padding-top: 0;
+}
+
+/* Links: the color of the text, with a thin line in another. */
+
+.markdown-rendered a:is(.internal-link, .external-link),
+.metadata-link-inner,
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline {
+  text-decoration-color: var(--td-link-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.markdown-rendered .internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
+  text-decoration-color: var(--link-unresolved-decoration-color);
+  text-decoration-style: dashed;
+}
+
+@media (hover: hover) {
+  .markdown-rendered a:is(.internal-link, .external-link):hover,
+  .markdown-source-view.mod-cm6 .cm-underline:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.td-links-color,
+.td-links-bare {
+  --link-color: var(--td-color-accent-text);
+  --link-color-hover: var(--text-accent-hover);
+}
+
+.td-links-bare,
+.td-links-none {
+  --link-decoration: none;
+}
+
+.td-out-color,
+.td-out-bare {
+  --link-external-color: var(--td-color-accent-text);
+  --link-external-color-hover: var(--text-accent-hover);
+}
+
+.td-out-bare,
+.td-out-none {
+  --link-external-decoration: none;
+}
+
+.td-links-color :is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(.internal-link:not(.is-unresolved), .cm-hmd-internal-link .cm-underline),
+.td-out-color :is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(.external-link, .cm-link .cm-underline, .cm-url .cm-underline) {
+  text-decoration-color: currentColor;
+}
+
+.td-links-plain .external-link {
+  padding-inline-end: 0;
+  background-image: none;
+}
+
+/* Tasks */
+
+input[type="checkbox"],
+input[type="radio"] {
+  border-width: 1.5px;
+  transition: background-color 160ms cubic-bezier(0.39, 0.575, 0.565, 1), border-color 160ms cubic-bezier(0.39, 0.575, 0.565, 1);
+}
+
+input[type="radio"] {
+  border-radius: 999px;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--checkbox-color);
+  border-color: var(--checkbox-color);
+}
+
+input[type="checkbox"]:checked::after,
+input[type="radio"]:checked::after {
+  top: -1.5px;
+  inset-inline-start: -1.5px;
+  -webkit-mask: var(--td-mark, var(--td-icon-tick)) center / var(--td-mark-size, 100%) no-repeat;
+  mask: var(--td-mark, var(--td-icon-tick)) center / var(--td-mark-size, 100%) no-repeat;
+}
+
+input[type="radio"]:checked {
+  background-color: var(--checkbox-color);
+  border-color: var(--checkbox-color);
+}
+
+input[type="radio"]:checked::after {
+  -webkit-mask: radial-gradient(circle, #000 28%, transparent 30%);
+  mask: radial-gradient(circle, #000 28%, transparent 30%);
+}
+
+.td-round-checkbox :is(.markdown-rendered, .markdown-source-view) {
+  --checkbox-radius: 999px;
+}
+
+/* The box goes with the text of its line, which is smaller in a sidebar. It and the capitals beside it have one middle. */
+.markdown-rendered,
+.markdown-source-view {
+  --checkbox-size: 1.25em;
+  --checkbox-radius: 0.5em;
+}
+
+.task-list-item-checkbox,
+.metadata-input-checkbox {
+  font-size: inherit;
+}
+
+.markdown-rendered .task-list-item-checkbox {
+  top: 0;
+  vertical-align: calc(0.3525em - var(--checkbox-size) / 2);
+}
+
+.markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
+  top: 0;
+  vertical-align: calc(0.3525em - var(--checkbox-size) / 2);
+}
+
+.markdown-rendered ul > li.task-list-item,
+.markdown-source-view.mod-cm6 .HyperMD-task-line.cm-line {
+  padding-block: 0.18em;
+}
+
+/*
+ * Lists stand on one grid. A level is a column as wide as a checkbox, then a gap, then the text. The box fills the column, a
+ * dot and the line down to the items below stand in the middle of it, and the first column begins where the paragraphs do.
+ * With an indent as wide as column and gap, which it is unless one is set, the box of an item is right under the text above it.
+ */
+.markdown-rendered,
+.markdown-source-view {
+  --td-list-middle: calc(var(--checkbox-size) / 2);
+  --td-list-text: clamp(1.7em, var(--list-indent), 2.1em);
+  --indentation-guide-reading-indent: calc(var(--td-list-middle) - var(--td-list-text));
+}
+
+/* Reading view */
+.markdown-rendered :is(ul, ol) > li {
+  margin-inline-start: var(--td-list-text);
+}
+
+.markdown-rendered :is(ul, ol) :is(ul, ol) > li {
+  margin-inline-start: var(--list-indent);
+}
+
+.markdown-rendered .list-bullet {
+  width: var(--checkbox-size);
+  margin-inline-start: calc(-1 * var(--td-list-text));
+}
+
+.markdown-rendered li.task-list-item .task-list-item-checkbox {
+  margin-inline-end: calc(var(--td-list-text) - var(--checkbox-size));
+}
+
+.markdown-rendered ul > li.task-list-item > .task-list-item-checkbox,
+.markdown-rendered ul > li.task-list-item > p > .task-list-item-checkbox {
+  margin-inline-start: calc(-1 * var(--td-list-text));
+}
+
+/* "1." with half an em after it, whatever the font: the space of a narrow one lets number and text touch. */
+@counter-style td-numbers {
+  system: extends decimal;
+  suffix: ".\2002";
+}
+
+.markdown-rendered {
+  --list-numbered-style: td-numbers;
+}
+
+/*
+ * The editor has a space between marker and text, as wide as the font makes it. The gap is that space and 0.3em, for
+ * dots as for boxes. The bit more is for the editor, which rounds down where it has the next lines of an item begin.
+ */
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul:has(> .list-bullet) {
+  padding-inline: 0 0.305em;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul > .list-bullet {
+  width: var(--checkbox-size);
+  text-indent: 0;
+}
+
+/* The dash itself, while the cursor is there: where the dot was, and the text stays in its place. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul:not(:has(> .list-bullet)) {
+  padding-inline-start: calc(var(--td-list-middle) - 0.3em);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line) .cm-formatting-list-ul:not(:has(> .list-bullet)) {
+  display: inline-block;
+  min-width: var(--td-list-text);
+  text-indent: 0;
+}
+
+/*
+ * A space too many before the dash, as in " - one", does not move the item off the grid. Reading view does not show it either.
+ * It is one too many where the item has all the indents of its level without it: a list that is indented with spaces needs its own.
+ */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-1:not(.HyperMD-list-line-nobullet) > .cm-hmd-list-indent > .cm-indent-spacing:first-child,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2:not(.HyperMD-list-line-nobullet) > .cm-hmd-list-indent > .cm-indent:nth-child(1) + .cm-indent-spacing,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3:not(.HyperMD-list-line-nobullet) > .cm-hmd-list-indent > .cm-indent:nth-child(2) + .cm-indent-spacing,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-4:not(.HyperMD-list-line-nobullet) > .cm-hmd-list-indent > .cm-indent:nth-child(3) + .cm-indent-spacing,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-5:not(.HyperMD-list-line-nobullet) > .cm-hmd-list-indent > .cm-indent:nth-child(4) + .cm-indent-spacing,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-6:not(.HyperMD-list-line-nobullet) > .cm-hmd-list-indent > .cm-indent:nth-child(5) + .cm-indent-spacing,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-7:not(.HyperMD-list-line-nobullet) > .cm-hmd-list-indent > .cm-indent:nth-child(6) + .cm-indent-spacing {
+  font-size: 0;
+}
+
+/* The arrow that folds an item keeps a little away from the box. */
+.markdown-rendered .list-collapse-indicator svg,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .cm-fold-indicator .collapse-indicator svg {
+  position: relative;
+  inset-inline-end: 4px;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ol:has(> .list-number) {
+  display: inline-block;
+  min-width: var(--td-list-text);
+  padding-inline: 0 0.15em;
+  text-align: end;
+  text-indent: 0;
+}
+
+.markdown-source-view.mod-cm6 .task-list-label {
+  margin-inline-start: 0;
+}
+
+.markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox.task-list-item-checkbox {
+  margin-inline: 0 0.305em;
+}
+
+/* The place on the left is said here too, because snippets for other themes set one, and then all levels are on one line. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-indent::before {
+  left: auto;
+  margin-inline-start: var(--td-list-middle);
+}
+
+@media (min-resolution: 1.5dppx) {
+  .markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-indent::before,
+  .markdown-rendered.show-indentation-guide li > :is(ul, ol)::before {
+    translate: -50%;
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview .cm-line[dir="rtl"] .cm-indent::before,
+  .markdown-rendered.show-indentation-guide [dir="rtl"] li > :is(ul, ol)::before {
+    translate: 50%;
+  }
+}
+
+/* Cancelled */
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"],
+ul > li.task-list-item[data-task="-"] {
+  color: var(--td-color-text-done);
+  text-decoration: line-through 1px var(--td-color-text-secondary);
+}
+
+.td-no-strike {
+  --checklist-done-decoration: none;
+}
+
+.td-no-strike .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"],
+.td-no-strike ul > li.task-list-item[data-task="-"] {
+  text-decoration: none;
+}
+
+/* What is under a completed task is not completed with it. */
+ul > li.task-list-item:is([data-task="x"], [data-task="X"], [data-task="-"]) > :is(ul, ol) {
+  color: var(--text-normal);
+}
+
+task(-) {
+  --td-mark: var(--td-icon-dash);
+  --checkbox-color: var(--td-color-text-secondary);
+}
+
+/* In progress: half full */
+task(/) {
+  border-color: var(--td-color-checkbox-fillDone);
+  background: linear-gradient(to top, var(--td-color-checkbox-fillDone) 50%, transparent 50%);
+}
+
+task(/)::after {
+  display: none;
+}
+
+/* `task(x)` stands for the checkbox of `- [x]`: the editor names the mark on the box, reading view on the row. */
+
+/* The others that are in use, each a mark of its own without a box. */
+task(> < ! ? * " l b i S I p c f k w u d) {
+  --td-mark-size: 100%;
+  --checkbox-marker-color: var(--td-mark-color, var(--td-color-text-secondary));
+  background-color: transparent;
+  border-color: transparent;
+}
+
+task(>) { --td-mark: icon(bold/forward); }
+task(<) { --td-mark: icon(bold/calendar); }
+task(!) { --td-mark: icon(bold/danger-triangle); --td-mark-color: var(--td-color-priority-high); }
+task(?) { --td-mark: icon(bold/question-circle); --td-mark-color: var(--td-color-priority-medium); }
+task(*) { --td-mark: icon(bold/star); --td-mark-color: var(--color-yellow); }
+task(") { --td-mark: icon(bold/quote); --td-mark-color: var(--color-cyan); }
+task(l) { --td-mark: icon(bold/map-point); --td-mark-color: var(--td-color-accent-red); }
+task(b) { --td-mark: icon(bold/bookmark); --td-mark-color: var(--td-color-priority-medium); }
+task(i) { --td-mark: icon(bold/info-circle); --td-mark-color: var(--td-color-accent-blue); }
+task(S) { --td-mark: icon(bold/dollar-minimalistic); --td-mark-color: var(--td-color-accent-green); }
+task(I) { --td-mark: icon(bold/lightbulb-minimalistic); --td-mark-color: var(--color-yellow); }
+task(p) { --td-mark: icon(bold/like); --td-mark-color: var(--td-color-accent-green); }
+task(c) { --td-mark: icon(bold/dislike); --td-mark-color: var(--td-color-priority-medium); }
+task(f) { --td-mark: icon(bold/fire); --td-mark-color: var(--td-color-accent-red); }
+task(k) { --td-mark: icon(bold/key); --td-mark-color: var(--color-yellow); }
+task(w) { --td-mark: icon(bold/cup-star); --td-mark-color: var(--td-color-accent-purple); }
+task(u) { --td-mark: icon(bold/graph-up); --td-mark-color: var(--td-color-accent-green); }
+task(d) { --td-mark: icon(bold/graph-down); --td-mark-color: var(--td-color-accent-red); }
+
+/* Dividers: a pen begins, and a line goes on to the edge. */
+
+/*! dividers */
+
+body {
+  --td-divider-color: var(--td-color-divider-3);
+}
+
+.td-tint-green { --td-divider-color: var(--td-color-divider-1); }
+.td-tint-teal { --td-divider-color: var(--td-color-divider-2); }
+.td-tint-cyan { --td-divider-color: var(--td-color-divider-4); }
+.td-tint-blue { --td-divider-color: var(--td-color-divider-5); }
+.td-tint-brand { --td-divider-color: var(--td-color-brand-icon); }
+.td-tint-gray { --td-divider-color: var(--td-color-border-strong); }
+
+body:not(.td-divider-plain) .markdown-rendered hr,
+body:not(.td-divider-plain) .markdown-source-view.mod-cm6 hr {
+  height: 32px;
+  border: 0;
+  background-color: var(--td-divider-color);
+  -webkit-mask: var(--td-divider-start) left center / 112px 32px no-repeat, var(--td-divider-line) right center / calc(100% - 112px) 32px no-repeat;
+  mask: var(--td-divider-start) left center / 112px 32px no-repeat, var(--td-divider-line) right center / calc(100% - 112px) 32px no-repeat;
+}
+
+/* A drawn line is one shape: what a snippet lays over its middle would only cut a hole in it. */
+body:not(.td-divider-plain) .markdown-rendered hr::after,
+body:not(.td-divider-plain) .markdown-source-view.mod-cm6 .cm-line.hr hr::after {
+  content: none;
+}
+
+body:not(.td-divider-plain) .markdown-rendered hr {
+  margin-block: 0.75em;
+}
+
+.td-divider-plain {
+  --hr-color: var(--td-divider-color);
+}
+
+/* Quotes */
+
+.markdown-rendered blockquote {
+  padding-inline-start: 16px;
+}
+
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote::before {
+  border-radius: 1px;
+}
+
+/* Code */
+
+.markdown-rendered pre {
+  border-radius: var(--code-radius);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  border-start-start-radius: 12px;
+  border-start-end-radius: 12px;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  border-end-start-radius: 12px;
+  border-end-end-radius: 12px;
+}
+
+.markdown-rendered button.copy-code-button {
+  background-color: var(--td-tint);
+  color: var(--td-color-text-secondary);
+  border-radius: 999px;
+}
+
+blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+  font-size: var(--blockquote-size, inherit);
+}
+
+/* Callouts */
+
+body:not(.td-callouts-color, .td-callouts-outline, .td-callouts-title) .callout {
+  background-color: var(--td-color-bg-hover);
+}
+
+.td-callouts-outline .callout {
+  background-color: transparent;
+  border: 1.5px solid var(--td-color-border-popover);
+}
+
+.td-callouts-title .callout {
+  overflow: visible;
+  margin-top: 1.6em;
+  border: 1px solid color-mix(in srgb, var(--callout-color) 55%, transparent);
+  background-color: transparent;
+}
+
+.td-callouts-title .callout > .callout-title {
+  width: fit-content;
+  margin-top: calc(-12px - 0.7em);
+  padding: 0 8px;
+  margin-inline-start: -8px;
+  background-color: var(--td-color-bg-pane);
+  font-size: 0.875em;
+}
+
+.callout-title-inner {
+  color: var(--td-color-text-primary);
+}
+
+.callout-icon .svg-icon {
+  --icon-size: 18px;
+}
+
+/* Embeds */
+
+.markdown-embed {
+  border-radius: 12px;
+}
+
+.markdown-embed .markdown-embed-title {
+  font-weight: 700;
+}
+
+/* As a part of the text. The title does not go away by itself, but with the box. */
+
+.embed-strict {
+  --embed-background: transparent;
+  --embed-padding: 0;
+}
+
+:is(.embed-strict, .embed-hide-title) .markdown-embed-title {
+  display: none;
+}
+
+.embed-strict .internal-embed > .markdown-embed-link:not(:hover) {
+  opacity: 0;
+}
+
+.embed-underline .internal-embed:not(.pdf-embed, .bases-embed, .image-embed) {
+  text-decoration-line: underline;
+  text-decoration-style: var(--embed-decoration-style, solid);
+  text-decoration-color: var(--embed-decoration-color, var(--td-color-border-strong));
+  text-underline-offset: 3px;
+}
+
+/* A line below a heading */
+
+.h1-l :is(.markdown-rendered h1, .cm-line.HyperMD-header-1),
+.h2-l :is(.markdown-rendered h2, .cm-line.HyperMD-header-2),
+.h3-l :is(.markdown-rendered h3, .cm-line.HyperMD-header-3),
+.h4-l :is(.markdown-rendered h4, .cm-line.HyperMD-header-4),
+.h5-l :is(.markdown-rendered h5, .cm-line.HyperMD-header-5),
+.h6-l :is(.markdown-rendered h6, .cm-line.HyperMD-header-6) {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--td-color-border-popover);
+}
+
+.inline-title {
+  font-variant: var(--inline-title-variant, var(--h1-variant));
+  font-style: var(--inline-title-style, var(--h1-style));
+}
+
+/* Properties */
+
+.td-properties-no-heading .metadata-properties-heading,
+.td-properties-no-icons .metadata-property-icon,
+.td-properties-no-icons [data-type="all-properties"] .tree-item-icon,
+.td-properties-no-add .mod-root .metadata-add-button {
+  display: none;
+}
+
+.td-properties-lines {
+  --metadata-divider-width: 1px;
+  --metadata-divider-color: var(--td-color-border-popover);
+  --metadata-gap: 0px;
+}
+
+/* The three widths are for snippets written for Minimal: here the column has its width already. */
+.metadata-container {
+  --line-width-adaptive: 100%;
+  --max-width: 100%;
+  --folding-offset: 0px;
+  padding-block: 4px 12px;
+}
+
+.metadata-properties-heading {
+  color: var(--td-color-text-secondary);
+}
+
+.metadata-properties-title {
+  font-weight: 500;
+}
+
+.metadata-property-icon {
+  color: var(--td-color-text-secondary);
+}
+
+/* Its line is as low as the letters without their tails, and it hides what reaches out: room for a g, in the same pill. */
+.multi-select-pill-content {
+  margin-block: -0.2em;
+  padding-block: 0.2em;
+}
+
+[data-property-key="tags"] .multi-select-pill {
+  font-weight: 500;
+}
+
+/* Tags in the editor are two pieces, whose lines meet. */
+.cm-s-obsidian span.cm-hashtag,
+a.tag {
+  font-weight: 500;
+}
+
+.td-tags-plain {
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0px;
+  --tag-padding-x: 0px;
+  --tag-padding-y: 0px;
+  --tag-color: var(--td-color-accent-text);
+}
+
+/* Progress bars */
+
+:is(.markdown-rendered, .markdown-source-view) progress {
+  width: 220px;
+}
+
+:is(.markdown-rendered, .markdown-source-view.is-live-preview, .markdown-preview-view) progress[value]::-webkit-progress-bar {
+  border-radius: 999px;
+  background-color: var(--td-tint);
+  box-shadow: none;
+}
+
+:is(.markdown-rendered, .markdown-source-view.is-live-preview, .markdown-preview-view) progress[value]::-webkit-progress-value {
+  border-radius: 999px;
+  background-color: var(--td-step, var(--progress-complete));
+}
+
+/* A value is two digits, or one, or a hundred: the first digit says enough. */
+.td-progress-steps progress[value]:not([max="1"]) { --td-step: var(--color-red); }
+.td-progress-steps progress:is([value^="4"], [value^="5"]):not([value="4"], [value="5"]) { --td-step: var(--color-orange); }
+.td-progress-steps progress:is([value^="6"], [value^="7"]):not([value="6"], [value="7"]) { --td-step: var(--color-yellow); }
+.td-progress-steps progress:is([value^="8"], [value^="9"]):not([value="8"], [value="9"]) { --td-step: var(--color-green); }
+.td-progress-steps progress[value="100"] { --td-step: var(--progress-complete); }
+
+/* Folding */
+
+.collapse-indicator.collapse-icon,
+.cm-fold-indicator .collapse-indicator {
+  color: var(--td-color-text-secondary);
+}
+
+/* Pictures */
+
+.markdown-rendered img:not(.emoji),
+.markdown-source-view img:not(.emoji),
+.image-embed img {
+  border-radius: var(--image-radius);
+}
+
+/* The editor */
+
+.active-line-on .workspace-leaf-content[data-type="markdown"] .cm-line.cm-active {
+  background-color: var(--active-line-bg, var(--td-color-bg-hover));
+  box-shadow: -100vw 0 var(--active-line-bg, var(--td-color-bg-hover)), 100vw 0 var(--active-line-bg, var(--td-color-bg-hover));
+  clip-path: inset(0 -100vw);
+}
+
+.markdown-source-view.mod-cm6 .cm-gutters {
+  background-color: var(--gutter-background, transparent);
+}
+
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  color: var(--line-number-color, var(--td-color-text-secondary));
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement.cm-active {
+  color: var(--line-number-color-active, var(--td-color-text-primary));
+}
+
+.markdown-source-view.mod-cm6 .cm-sizer,
+.markdown-preview-view .markdown-preview-sizer {
+  padding-inline-start: var(--td-fold-offset, 0px);
+}
+
+:is(.cm-formatting-strong, .cm-formatting-em, .cm-formatting-highlight, .cm-formatting-strikethrough, .cm-formatting-code, .cm-formatting-quote, .cm-formatting-link) {
+  color: var(--text-formatting, var(--text-faint));
+}
+
+.td-hide-markdown .is-live-preview .cm-formatting:is(.cm-formatting-strong, .cm-formatting-em, .cm-formatting-highlight, .cm-formatting-strikethrough, .cm-formatting-link, .cm-formatting-code.cm-inline-code, .cm-formatting-header),
+.td-hide-markdown .is-live-preview :is(.cm-hmd-internal-link.cm-link-has-alias, .cm-link-alias-pipe) {
+  display: none;
+}
+
+.td-hide-markdown .is-live-preview .cm-formatting-quote {
+  opacity: 0;
+}
+
+.td-code-scroll {
+  --code-white-space: pre;
+}
+
+.td-code-scroll .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: none;
+}
+
+.td-code-scroll .markdown-rendered pre > code {
+  white-space: pre;
+}
+
+/* Paper is white, and prints no tint of a pane. */
+@media print {
+  .print .markdown-preview-view {
+    --td-color-bg-pane: #ffffff;
+  }
+
+  .print .callout,
+  .print pre,
+  .print hr {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

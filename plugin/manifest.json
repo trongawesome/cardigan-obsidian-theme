@@ -1,0 +1,9 @@
+{
+  "id": "cardigan-options",
+  "name": "Cardigan Options",
+  "version": "1.0.0",
+  "minAppVersion": "1.16.0",
+  "description": "Every option of the Cardigan theme, and commands to switch its colors, backgrounds and widths.",
+  "author": "trongawesome",
+  "isDesktopOnly": false
+}
