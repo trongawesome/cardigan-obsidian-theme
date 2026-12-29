@@ -3,8 +3,8 @@
 A calm theme for [Obsidian](https://obsidian.md), light and dark: notes on rounded cards, a rounded font, clear
 checkboxes, and quiet menus and sidebars.
 
-![A note in light mode](screenshots/light.png)
-![The same note in dark mode](screenshots/dark.png)
+![Two notes side by side in light mode](screenshots/light.png)
+![Two notes side by side in dark mode](screenshots/dark.png)
 
 - 14 light and 15 dark color schemes, 9 accent colors
 - Lists on one grid: checkbox, bullet and guide line share one middle
@@ -14,11 +14,13 @@ checkboxes, and quiet menus and sidebars.
 - The options and helper classes known from the Minimal theme, so notes written for it keep their look
 
 ![Three notes side by side as cards](screenshots/stacked.png)
+![Many open notes as a row of cards](screenshots/many-cards.png)
 ![Six of the color schemes](screenshots/schemes.png)
 
 <img src="screenshots/phone-light.png" width="280" alt="A note on a phone in light mode"> <img src="screenshots/phone-dark.png" width="280" alt="The same note on a phone in dark mode">
 
-The pictures show SF Pro Rounded, which the theme uses if it is installed. Otherwise you get Nunito, which is built in.
+The first four pictures show my own choice of fonts. Out of the box the theme uses SF Pro Rounded if it is installed, and
+otherwise Nunito, which is built in.
 
 Free and open source. It works offline and loads nothing from the internet. Needs Obsidian 1.16 or later.
 
