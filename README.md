@@ -18,6 +18,8 @@ checkboxes, and quiet menus and sidebars.
 
 <img src="screenshots/phone-light.png" width="280" alt="A note on a phone in light mode"> <img src="screenshots/phone-dark.png" width="280" alt="The same note on a phone in dark mode">
 
+The pictures show SF Pro Rounded, which the theme uses if it is installed. Otherwise you get Nunito, which is built in.
+
 Free and open source. It works offline and loads nothing from the internet. Needs Obsidian 1.16 or later.
 
 ## Install
