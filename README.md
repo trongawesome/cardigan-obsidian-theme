@@ -19,8 +19,8 @@ and quiet menus and sidebars.
 ![Many open notes as a row of cards](screenshots/many-cards.png)
 ![Six of the color schemes](screenshots/schemes.png)
 
-The pictures of my own notes show fonts I chose myself. Out of the box the theme uses your system's font. A rounded one can be
-chosen in Style Settings: SF Pro Rounded where it is installed, and otherwise Nunito, which is built in.
+The pictures of my own notes show fonts I chose myself. Out of the box the theme uses your system's font. Any
+other can be set in Settings → Appearance.
 
 Free and open source. It works offline and loads nothing from the internet. Needs Obsidian 1.16 or later.
 
@@ -46,7 +46,7 @@ The page is one list of headings: the colors first, then everything else by name
 | --- | --- |
 | Colors | 14 light and 15 dark schemes (Atom, Ayu, Catppuccin, Dracula, E-ink, Everforest, Flexoki, Gruvbox, macOS, Nord, Rosé Pine, Sky, Solarized, Things and the theme's own), 9 accents, 5 light and 4 dark backgrounds, a colorful frame, and each color by itself |
 | Window, tabs, sidebars | Cards, lines or a plain frame, 6 styles of tabs, stacked tabs, the ribbon, the vault's name, focus mode |
-| Text and notes | Fonts, sizes, widths, each level of heading, links, lists, dividers, quotes, callouts, code, tags, properties |
+| Text and notes | Sizes, widths, each level of heading, links, lists, dividers, quotes, callouts, code, tags, properties |
 | Tables and media | Lines, stripes, widths, cards, Bases, Dataview, picture grids, PDF |
 | The rest | Canvas, graph, icons, phone and tablet |
 
@@ -86,6 +86,5 @@ directory. Use one of the two, not both.
 - [Minimal](https://github.com/kepano/obsidian-minimal) by Steph Ango was the model for the options, their names and the
   values of the color schemes. The schemes themselves belong to their makers.
 - [Solar Icons](https://www.figma.com/community/file/1166831539721848736) by 480 Design (CC BY 4.0)
-- [Nunito](https://github.com/googlefonts/nunito) (SIL Open Font License 1.1)
 
 Details are in [THIRD-PARTY.md](THIRD-PARTY.md). The theme is under the [MIT License](LICENSE).

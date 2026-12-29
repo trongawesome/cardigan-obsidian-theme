@@ -107,10 +107,9 @@
   --chart-color-7: var(--color-cyan);
   --chart-color-8: var(--color-pink);
 
-  /* Fonts. What is set in Appearance comes first, as Obsidian has it. */
-  --td-font: system-ui;
-  --font-interface-theme: var(--td-font);
-  --font-text-theme: var(--td-font);
+  /* The font of the system. What is set in Appearance comes first, as Obsidian has it. */
+  --font-interface-theme: system-ui;
+  --font-text-theme: system-ui;
   --font-ui-smaller: 12px;
   --font-ui-small: 14px;
   --font-ui-medium: 15px;
@@ -364,8 +363,6 @@
   --link-unresolved-decoration-color: var(--td-color-border-strong);
   --link-decoration-thickness: 1px;
   --td-link-line: var(--td-color-brand-line);
-  --link-decoration-thickness: 1px;
-  --link-unresolved-decoration-style: dashed;
   /* Not set, so that `row-hover` can tell whether a person has chosen a color. */
   --table-row-background-hover: initial;
   --bases-table-header-icon-display: none;
@@ -478,14 +475,6 @@
   --color-yellow: #f0c23c;
   --color-pink: #fa7fbb;
   --blur-background: var(--td-color-bg-popover);
-}
-
-.td-font-inter {
-  --td-font: "Inter";
-}
-
-.td-font-rounded {
-  --td-font: "SF Pro Rounded", ui-rounded, "Cardigan Rounded";
 }
 
 .td-light-white {

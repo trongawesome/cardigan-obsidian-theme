@@ -335,7 +335,6 @@ export const OPTIONS: Option[] = [
   color('tag-border-color', 'Border'),
 
   part('td-type', 'Text'),
-  select('td-font', 'Font', [['td-font-system', 'System'], ['td-font-rounded', 'Rounded'], ['td-font-inter', 'Inter']], 'A font that is set in Appearance comes before this one'),
   slider('file-line-width', 'Width of a line', [480, 700, 1200, 10], 'px', 'Where "Readable line length" is on'),
   slider('td-wide', 'Width of what is wide', [600, 1100, 2000, 10], 'px', 'For everything that is set to wide'),
   slider('td-max', 'Maximum width', [50, 88, 100, 1], 'cqw', 'In percent of the pane, for everything that is set to maximum'),

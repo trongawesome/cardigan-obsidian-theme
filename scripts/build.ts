@@ -221,7 +221,6 @@ const NATIVE = new Set(read('scripts/native.txt').split(/\s+/))
 
 const PARTS: Record<string, () => string> = {
   settings: () => `/* @settings\n${yaml(manifest.name, manifest.version)}\n*/`,
-  font: () => readFileSync(join(HERE, 'fonts/nunito.woff2')).toString('base64'),
   colors: () => colors.join(''),
   presets: () => presets.join(''),
   again,

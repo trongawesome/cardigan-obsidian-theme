@@ -32,9 +32,3 @@ Copyright (c) 2020-2024 Steph Ango (@kepano), MIT License:
 [Solar Icons](https://www.figma.com/community/file/1166831539721848736) by 480 Design, under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed: only their outlines are used, some with another stroke
 width.
-
-## Nunito
-
-[Nunito](https://github.com/googlefonts/nunito), Copyright 2014 The Nunito Project Authors, under the SIL Open Font
-License 1.1, whose text is in [fonts/OFL.txt](fonts/OFL.txt). Changed: cut down to the weights 400 to 700 and to Latin,
-Vietnamese and Cyrillic.
