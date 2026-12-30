@@ -456,6 +456,10 @@ body:not(.td-callouts-color, .td-callouts-outline, .td-callouts-title) .callout 
   display: none;
 }
 
+.embed-hide-h1 .internal-embed .el-h1 {
+  display: none;
+}
+
 .embed-strict .internal-embed > .markdown-embed-link:not(:hover) {
   opacity: 0;
 }
@@ -646,4 +650,14 @@ a.tag {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+/* Code within a line, in a color of its own */
+.td-code-color :is(.markdown-rendered :not(pre) > code, .cm-s-obsidian span.cm-inline-code:not(.cm-hmd-indented-code)) {
+  color: var(--td-color-accent-blue);
+}
+
+/* A preview is small, and so is its first heading. */
+.popover.hover-popover {
+  --h1-size: 1.4em;
 }

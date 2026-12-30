@@ -252,6 +252,8 @@
   --collapse-icon-color-collapsed: var(--td-color-text-secondary);
   --indentation-guide-color: var(--td-color-guide-line);
   --indentation-guide-color-active: var(--td-color-text-secondary);
+  --indentation-guide-width-active: var(--indentation-guide-width);
+  --nav-indentation-guide-width: 1px;
   --vault-profile-color: var(--td-color-sidebar-textStrong);
 
   /* As Obsidian has them. They are here for the parts of the frame that have colors of their own. */

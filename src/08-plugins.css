@@ -134,6 +134,11 @@
   border-radius: 12px;
 }
 
+/* A picture among the properties of a card */
+.kanban-plugin .kanban-plugin__meta-row img {
+  border-radius: 8px;
+}
+
 /* Git */
 
 .git-view-body {
@@ -328,4 +333,20 @@
   border-radius: 12px;
   background-color: transparent;
   color: var(--td-color-text-muted);
+}
+
+/* Dice Roller: a passage it picks stands in the note without a second box around it. */
+.dice-roller.has-embed .dice-roller-result {
+  padding: 0;
+  font-weight: 400;
+}
+
+.dice-roller.has-embed .markdown-embed {
+  margin: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.dice-roller.has-embed .dice-roller-result .el-p:last-child > p {
+  margin-bottom: 0;
 }

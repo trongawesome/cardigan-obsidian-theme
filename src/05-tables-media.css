@@ -696,3 +696,48 @@ body:not(.pdf-shadows-on) .pdf-sidebar-container .thumbnail {
 .bases-table-header-icon {
   display: var(--bases-table-header-icon-display, none);
 }
+
+/* Obsidian takes the width of a column with numbers from its header alone. The room of the hidden icon stays, so that a year is not cut off. */
+.bases-table-header-name {
+  padding-inline-end: 18px;
+}
+
+/* Dashboard: a note with the cssclass `dashboard` is a page of links. Each item of a list is a column, with its own items below. */
+.dashboard.markdown-preview-view {
+  --file-line-width: 100%;
+  --td-dashboard-column: 200px;
+  font-family: var(--font-interface);
+
+  .metadata-container {
+    display: none;
+  }
+
+  h1 {
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--td-color-border-strong);
+  }
+
+  div > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--td-dashboard-column)), 1fr));
+    gap: 16px 32px;
+    padding: 0;
+  }
+
+  div > ul > li {
+    margin-inline-start: 0;
+    font-weight: 600;
+  }
+
+  div > ul > li > .list-bullet,
+  div > ul > li > .list-collapse-indicator,
+  li > ul::before {
+    display: none;
+  }
+
+  div > ul > li > ul {
+    margin-top: 4px;
+    padding: 0;
+    font-weight: 400;
+  }
+}

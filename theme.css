@@ -1,5 +1,5 @@
 /*
-Cardigan 1.0.2
+Cardigan 1.0.3
 A calm theme for Obsidian, light and dark.
 
 Made by scripts/build.ts from src/. Change those, not this file.
@@ -12,7 +12,7 @@ https://github.com/kepano/obsidian-minimal, adjusted here for contrast. The sche
 */
 
 /* @settings
-# Cardigan 1.0.2
+# Cardigan 1.0.3
 name: Cardigan
 id: tododian
 settings:
@@ -529,6 +529,11 @@ settings:
     description: "They are not wrapped. In the editor as well."
     type: class-toggle
     addCommand: true
+  - id: td-code-color
+    title: "Colored code within a line"
+    description: "In blue, not in the color of the text"
+    type: class-toggle
+    addCommand: true
   - id: code-background
     title: "Background"
     type: variable-themed-color
@@ -719,6 +724,11 @@ settings:
   - id: embed-hide-title
     title: "Hide the title"
     description: "In one note, use the cssclass embed-hide-title"
+    type: class-toggle
+    addCommand: true
+  - id: embed-hide-h1
+    title: "Hide the first-level headings"
+    description: "For notes that begin with their own title. In one note, use the cssclass embed-hide-h1."
     type: class-toggle
     addCommand: true
   - id: embed-underline
@@ -1345,6 +1355,14 @@ settings:
     type: heading
     level: 1
     collapsed: true
+  - id: indentation-guide-width
+    title: "Thickness"
+    type: variable-number-slider
+    default: 1
+    min: 0.5
+    max: 4
+    step: 0.5
+    format: px
   - id: indentation-guide-color
     title: "Lines"
     type: variable-themed-color
@@ -2844,6 +2862,8 @@ settings:
   --collapse-icon-color-collapsed: var(--td-color-text-secondary);
   --indentation-guide-color: var(--td-color-guide-line);
   --indentation-guide-color-active: var(--td-color-text-secondary);
+  --indentation-guide-width-active: var(--indentation-guide-width);
+  --nav-indentation-guide-width: 1px;
   --vault-profile-color: var(--td-color-sidebar-textStrong);
 
   /* As Obsidian has them. They are here for the parts of the frame that have colors of their own. */
@@ -4779,6 +4799,10 @@ body:not(.td-callouts-color, .td-callouts-outline, .td-callouts-title) .callout 
   display: none;
 }
 
+.embed-hide-h1 .internal-embed .el-h1 {
+  display: none;
+}
+
 .embed-strict .internal-embed > .markdown-embed-link:not(:hover) {
   opacity: 0;
 }
@@ -4969,6 +4993,16 @@ a.tag {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+/* Code within a line, in a color of its own */
+.td-code-color :is(.markdown-rendered :not(pre) > code, .cm-s-obsidian span.cm-inline-code:not(.cm-hmd-indented-code)) {
+  color: var(--td-color-accent-blue);
+}
+
+/* A preview is small, and so is its first heading. */
+.popover.hover-popover {
+  --h1-size: 1.4em;
 }
 
 /*
@@ -5668,6 +5702,51 @@ body:not(.pdf-shadows-on) .pdf-sidebar-container .thumbnail {
 
 .bases-table-header-icon {
   display: var(--bases-table-header-icon-display, none);
+}
+
+/* Obsidian takes the width of a column with numbers from its header alone. The room of the hidden icon stays, so that a year is not cut off. */
+.bases-table-header-name {
+  padding-inline-end: 18px;
+}
+
+/* Dashboard: a note with the cssclass `dashboard` is a page of links. Each item of a list is a column, with its own items below. */
+.dashboard.markdown-preview-view {
+  --file-line-width: 100%;
+  --td-dashboard-column: 200px;
+  font-family: var(--font-interface);
+
+  .metadata-container {
+    display: none;
+  }
+
+  h1 {
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--td-color-border-strong);
+  }
+
+  div > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--td-dashboard-column)), 1fr));
+    gap: 16px 32px;
+    padding: 0;
+  }
+
+  div > ul > li {
+    margin-inline-start: 0;
+    font-weight: 600;
+  }
+
+  div > ul > li > .list-bullet,
+  div > ul > li > .list-collapse-indicator,
+  li > ul::before {
+    display: none;
+  }
+
+  div > ul > li > ul {
+    margin-top: 4px;
+    padding: 0;
+    font-weight: 400;
+  }
 }
 
 /* What opens over the rest: menus, the palette, dialogs, settings, tips. */
@@ -6397,6 +6476,11 @@ body .table-view-table > thead > tr > th {
   border-radius: 12px;
 }
 
+/* A picture among the properties of a card */
+.kanban-plugin .kanban-plugin__meta-row img {
+  border-radius: 8px;
+}
+
 /* Git */
 
 .git-view-body {
@@ -6591,6 +6675,22 @@ body .table-view-table > thead > tr > th {
   border-radius: 12px;
   background-color: transparent;
   color: var(--td-color-text-muted);
+}
+
+/* Dice Roller: a passage it picks stands in the note without a second box around it. */
+.dice-roller.has-embed .dice-roller-result {
+  padding: 0;
+  font-weight: 400;
+}
+
+.dice-roller.has-embed .markdown-embed {
+  margin: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.dice-roller.has-embed .dice-roller-result .el-p:last-child > p {
+  margin-bottom: 0;
 }
 
 /*

@@ -62,6 +62,8 @@ Write these under `cssclasses` in the properties of a note:
   `table-tiny`, `table-numbers`, `table-tabular`, `table-center`, `table-nowrap`, `table-nowrap-first`, `table-wrap`
 - **Widths:** `table-`, `img-`, `iframe-`, `chart-` or `map-` followed by `wide`, `max` or `100`
 - **Pictures:** `img-grid`, `img-grid-ratio`
+- **Embedded notes:** `embed-strict`, `embed-hide-title`, `embed-hide-h1`, `embed-underline`
+- **Dashboard:** `dashboard` turns a note of nested lists into a page of links, with each top-level item as a column (reading view)
 
 At the end of a picture's address: `#invert`, `#invertW`, `#blend`, `#circle`, `#round`, `#outline`, `#interface`.
 
